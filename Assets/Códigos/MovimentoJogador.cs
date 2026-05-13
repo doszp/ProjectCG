@@ -4,6 +4,8 @@ using UnityEngine.InputSystem;
 public class MovimentoJogador : MonoBehaviour
 {
     [SerializeField] CharacterController controller;
+    [SerializeField] Transform transformModel;
+    [SerializeField] private Animator anim;
 
     InputAction inputMover;
     InputAction inputPular;
@@ -12,7 +14,9 @@ public class MovimentoJogador : MonoBehaviour
     [SerializeField] float rapidez = 5f;
     [SerializeField] float gravidade = 10f;
     [SerializeField] float forçaPulo = 5f;
-    [SerializeField] float accelMovimento = 0.1f;    
+    [SerializeField] float accelMovimento = 0.1f;
+
+    
 
 
     Vector2 dirMovimento;        
@@ -22,6 +26,7 @@ public class MovimentoJogador : MonoBehaviour
 
     public float velocidadeAtual => velocidadePlanarAtual.magnitude; // Propriedade para acessar a velocidade atual do jogador, útil para animações e outras lógicas de jogo.
 
+    bool flip = false;
     bool noChao = false;
     bool jaPulou = false;
     
@@ -30,6 +35,11 @@ public class MovimentoJogador : MonoBehaviour
         inputMover = InputSystem.actions.FindAction("Move");
         inputPular = InputSystem.actions.FindAction("Jump");
         inputCair = InputSystem.actions.FindAction("Fall");
+
+        if( anim == null)
+        {
+            anim = GetComponent<Animator>();
+        }
     }
     
     void Update()
@@ -52,7 +62,7 @@ public class MovimentoJogador : MonoBehaviour
         {
             velocidadePlanarAtual = Vector3.zero; // Serve para parar totalmente o jogador quando a velocidade for muito baixa, evitando movimentos indesejados.
             // É necessário pois o SmoothDamp nunca chega exatamente à 0, só se aproxima disso;
-        }                
+        }
 
 
         if (noChao)
@@ -72,9 +82,24 @@ public class MovimentoJogador : MonoBehaviour
         {
             velocidadeVertical -= gravidade * Time.deltaTime;            
         }
-        
+
+
+        if ( dirMovimento.x < 0 && !flip)
+        {
+            transformModel.Rotate(Vector3.up * 180);
+            flip = true;
+        }
+        else if (dirMovimento.x > 0 && flip)
+        {
+            transformModel.Rotate(Vector3.up * 180);
+            flip = false;
+        }
+
 
         Vector3 movimentoFinal = velocidadePlanarAtual + Vector3.up * velocidadeVertical;
-        controller.Move(movimentoFinal * Time.deltaTime); // Move o personagem, detectando colisões 
+        controller.Move(movimentoFinal * Time.deltaTime); // Move o personagem, detectando colisões
+
+        anim.SetBool("NoChao", noChao);
+        anim.SetFloat("VelH", Mathf.Abs(dirMovimento.x));
     }
 }
