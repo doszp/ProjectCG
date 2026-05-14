@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 1725187178485802683}
   - component: {fileID: 4844656984650977457}
   m_Layer: 0
-  m_Name: Cube (5)
+  m_Name: "Bot\xE3o_Puzzle"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
