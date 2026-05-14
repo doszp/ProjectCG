@@ -24,7 +24,8 @@ public class MovimentoJogador : MonoBehaviour
     Vector3 velocidadePlanarAtual = Vector3.zero;
     Vector3 velocidadePlanarSuavização = Vector3.zero; // usado para suavizar a velocidade planar; Não usar ela diretamente, usar a velocidadePlanarAtual
 
-    public float velocidadeAtual => velocidadePlanarAtual.magnitude; // Propriedade para acessar a velocidade atual do jogador, útil para animações e outras lógicas de jogo.
+    public float velocidadeAtual => (velocidadePlanarAtual + Vector3.up * velocidadeVertical).magnitude; // Propriedade para acessar a velocidade atual total do jogador, útil para animações e outras lógicas de jogo.
+    public float velocidadeAtualPlanar => velocidadePlanarAtual.magnitude; // Propriedade para acessar a velocidade atual planar do jogador, útil para animações e outras lógicas de jogo.
 
     bool flip = false;
     bool noChao = false;
