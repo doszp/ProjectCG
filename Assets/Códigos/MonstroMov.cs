@@ -71,7 +71,7 @@ public class MonstroMov : MonoBehaviour
         }
 
         // player perto o suficiente pra atacar
-        else if (vida > 0)
+        else if (!morto)
         { 
             anim.SetBool("Corre", false);
             atacar();
