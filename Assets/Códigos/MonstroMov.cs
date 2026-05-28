@@ -12,7 +12,7 @@ public class MonstroMov : MonoBehaviour
     [SerializeField] float distanciaAtq = 1.5f;
     [SerializeField] float distanciaRadar = 15f;
 
-    [SerializeField] float tempoEntreAtq = 2f;
+    [SerializeField] float tempoEntreAtq = 1f;
 
     private float proximoAtq = 0f;
     private bool morto = false;
@@ -86,6 +86,7 @@ public class MonstroMov : MonoBehaviour
     private void atacar()
     {
         if (morto) return;
+
         if (Time.time < proximoAtq) return;
 
         VidaPersonagem vidaPlayer =
@@ -93,6 +94,8 @@ public class MonstroMov : MonoBehaviour
 
         if (vidaPlayer != null)
         {
+            anim.SetBool("Corre", false);
+            anim.ResetTrigger("Morrer");
             anim.SetTrigger("Atacar");
 
             vidaPlayer.ReceberDano(ataque);
