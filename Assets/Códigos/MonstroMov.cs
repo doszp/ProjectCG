@@ -1,18 +1,21 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class MonstroMov : MonoBehaviour
 {
     [SerializeField] Transform player;
 
     [SerializeField] float velocidade = 4f;
-    [SerializeField] float ataque = 50f;
+    [SerializeField] float ataque = 20f;
+    [SerializeField] float vida = 100f;
 
-    [SerializeField] float distanciaAtq = 2f;
+    [SerializeField] float distanciaAtq = 1.5f;
     [SerializeField] float distanciaRadar = 15f;
 
-    [SerializeField] float tempoEntreAtq = 1f;
+    [SerializeField] float tempoEntreAtq = 2f;
 
     private float proximoAtq = 0f;
+    private bool morto = false;
 
     private Animator anim;
 
@@ -23,14 +26,15 @@ public class MonstroMov : MonoBehaviour
 
     void Update()
     {
+
+        if (morto) return;
+
         if (player == null) return;
 
         float distancia = Vector3.Distance(
             transform.position,
             player.position
         );
-
-        Debug.Log("Distancia: " + distancia + " | Radar: " + distanciaRadar + " | Ataque: " + distanciaAtq);
 
         // player fora do radar
         if (distancia > distanciaRadar)
@@ -66,11 +70,15 @@ public class MonstroMov : MonoBehaviour
         }
 
         // player perto o suficiente pra atacar
-        else
-        {
-            Debug.Log("ChamandoAtacar");
+        else if (vida > 0)
+        { 
             anim.SetBool("Corre", false);
             atacar();
+        }
+
+        if (Keyboard.current.kKey.wasPressedThisFrame)
+        {
+            receberDano(25);
         }
     }
 
@@ -91,5 +99,26 @@ public class MonstroMov : MonoBehaviour
 
             Debug.Log("Ataquei");
         }
+    }
+
+    public void receberDano(float ataquePlayer)
+    {
+        if (morto) return;
+
+        vida -= ataquePlayer;
+        Debug.Log("me batero");
+        if(vida <= 0)
+        {
+            morrer();
+        }
+    }
+
+    public void morrer()
+    {
+        morto = true;
+
+        anim.SetBool("Corre", false);
+        anim.SetTrigger("Morrer");
+
     }
 }
