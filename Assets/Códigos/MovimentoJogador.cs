@@ -10,17 +10,15 @@ public class MovimentoJogador : MonoBehaviour
     InputAction inputMover;
     InputAction inputPular;
     InputAction inputCair;
+    InputAction inputAtacar; // VARIÁVEL ADICIONADA PARA O ATAQUE
 
     [SerializeField] float rapidez = 5f;
     [SerializeField] float gravidade = 10f;
     [SerializeField] float forçaPulo = 5f;
     [SerializeField] float accelMovimento = 0.1f;
 
-    
-
-
-    Vector2 dirMovimento;        
-    float velocidadeVertical = 0;    
+    Vector2 dirMovimento;
+    float velocidadeVertical = 0;
     Vector3 velocidadePlanarAtual = Vector3.zero;
     Vector3 velocidadePlanarSuavização = Vector3.zero; // usado para suavizar a velocidade planar; Não usar ela diretamente, usar a velocidadePlanarAtual
 
@@ -30,21 +28,38 @@ public class MovimentoJogador : MonoBehaviour
     bool flip = false;
     bool noChao = false;
     bool jaPulou = false;
-    
+
     void Start()
     {
         inputMover = InputSystem.actions.FindAction("Move");
         inputPular = InputSystem.actions.FindAction("Jump");
         inputCair = InputSystem.actions.FindAction("Fall");
+        inputAtacar = InputSystem.actions.FindAction("Attack"); // INICIALIZANDO O BOTÃO DE ATAQUE
 
-        if( anim == null)
+        if (anim == null)
         {
-            anim = GetComponent<Animator>();
+            anim = GetComponentInChildren<Animator>();
         }
     }
-    
+
     void Update()
     {
+        // SEGURANÇA MÁXIMA: Se o controller estiver desligado ou não existir, para o código na hora
+        // Isso evita que o BoxCast tente ler os 'bounds' vazios e trave o Unity!
+        if (controller == null || !controller.enabled)
+        {
+            if (anim != null) anim.SetFloat("VelH", 0f);
+            return;
+        }
+
+        // VERIFICA SE ESTÁ MORTO pelo script de vida
+        VidaPersonagem vida = GetComponent<VidaPersonagem>();
+        if (vida != null && vida.EstaMorto)
+        {
+            if (anim != null) anim.SetFloat("VelH", 0f);
+            return;
+        }
+
         var inputJogador = inputMover.ReadValue<Vector2>(); // Lê o valor de WASD do jogador; A-D são o eixo x do vetor e W-S são o eixo y do vetor. 
         dirMovimento = inputJogador.x * Vector3.right;
 
@@ -56,15 +71,13 @@ public class MovimentoJogador : MonoBehaviour
         movimentoHorizontalAlvo.x = dirMovimento.x * rapidez;
 
         // Serve para adicionar uma aceleração suave ao movimento, evitando mudanças bruscas de velocidade
-        velocidadePlanarAtual = Vector3.SmoothDamp(velocidadePlanarAtual, movimentoHorizontalAlvo, ref velocidadePlanarSuavização, accelMovimento);         
-
+        velocidadePlanarAtual = Vector3.SmoothDamp(velocidadePlanarAtual, movimentoHorizontalAlvo, ref velocidadePlanarSuavização, accelMovimento);
 
         if (velocidadePlanarAtual.magnitude <= 1e-3f)
         {
             velocidadePlanarAtual = Vector3.zero; // Serve para parar totalmente o jogador quando a velocidade for muito baixa, evitando movimentos indesejados.
             // É necessário pois o SmoothDamp nunca chega exatamente à 0, só se aproxima disso;
         }
-
 
         if (noChao)
         {
@@ -81,11 +94,10 @@ public class MovimentoJogador : MonoBehaviour
         }
         else
         {
-            velocidadeVertical -= gravidade * Time.deltaTime;            
+            velocidadeVertical -= gravidade * Time.deltaTime;
         }
 
-
-        if ( dirMovimento.x < 0 && !flip)
+        if (dirMovimento.x < 0 && !flip)
         {
             transformModel.Rotate(Vector3.up * 180);
             flip = true;
@@ -96,11 +108,16 @@ public class MovimentoJogador : MonoBehaviour
             flip = false;
         }
 
-
         Vector3 movimentoFinal = velocidadePlanarAtual + Vector3.up * velocidadeVertical;
         controller.Move(movimentoFinal * Time.deltaTime); // Move o personagem, detectando colisões
 
         anim.SetBool("NoChao", noChao);
         anim.SetFloat("VelH", Mathf.Abs(dirMovimento.x));
+
+        // DETECTA O CLIQUE DO MOUSE de forma segura
+        if (inputAtacar != null && inputAtacar.WasPressedThisFrame())
+        {
+            anim.SetTrigger("Atacar");
+        }
     }
 }
