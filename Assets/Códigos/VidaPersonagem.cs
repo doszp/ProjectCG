@@ -6,7 +6,7 @@ public class VidaPersonagem : MonoBehaviour
     public float vidaMaxima = 100f;
     private float vidaAtual;
 
-    public ControladorBarraVida barraVidaUI;
+    public ControladorBarraDeVida barraVidaUI;
 
     [Header("Configurações de Renascimento")]
     [Tooltip("Arraste o objeto PontoSpawn aqui no Inspector do Unity")]

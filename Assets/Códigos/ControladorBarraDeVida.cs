@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI; 
 
-public class ControladorBarraVida : MonoBehaviour
+public class ControladorBarraDeVida : MonoBehaviour
 {
     //guarda a imagem vermelha criada
     public Image imagemPreenchimento;
