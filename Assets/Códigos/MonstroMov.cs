@@ -46,6 +46,7 @@ public class MonstroMov : MonoBehaviour
         // player dentro do radar mas longe do ataque
         if (distancia > distanciaAtq)
         {
+            if (morto) return;
             Vector3 destino = new Vector3(
                 player.position.x,
                 transform.position.y,
