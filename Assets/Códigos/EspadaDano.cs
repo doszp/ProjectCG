@@ -6,7 +6,7 @@ public class EspadaDano : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        // Verifica se a espada colidiu com o objeto que tem o script de vida do inimigo
+        //verifica se espada colidiu com objeto inimigo
         VidaInimigo vidaDoMonstro = other.GetComponent<VidaInimigo>();
 
         if (vidaDoMonstro != null)

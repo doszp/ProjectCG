@@ -1,5 +1,5 @@
 using UnityEngine;
-using UnityEngine.UI; // Importante para reconhecer componentes de UI!
+using UnityEngine.UI; 
 
 public class VidaInimigo : MonoBehaviour
 {
@@ -7,8 +7,6 @@ public class VidaInimigo : MonoBehaviour
     private float vidaAtual;
     private Animator anim;
     private bool estaMorto = false;
-
-    // Campo onde vamos arrastar a imagem do Preenchimento vermelha
     public Image imagemPreenchimento;
 
     private Camera cameraPrincipal;
@@ -24,7 +22,7 @@ public class VidaInimigo : MonoBehaviour
 
     void Update()
     {
-        // Faz a barra de vida flutuante girar e olhar sempre para a câmera do jogador
+        //barra de vida flutuante sempre para a câmera do jogador
         if (imagemPreenchimento != null && cameraPrincipal != null)
         {
             Transform canvasTransform = imagemPreenchimento.transform.parent.parent;
@@ -44,7 +42,7 @@ public class VidaInimigo : MonoBehaviour
 
         if (anim != null)
         {
-            anim.SetTrigger("Hit"); // Ativa animação de sentindo dor, se houver
+            anim.SetTrigger("Hit"); 
         }
 
         if (vidaAtual <= 0)
@@ -57,7 +55,6 @@ public class VidaInimigo : MonoBehaviour
     {
         if (imagemPreenchimento != null)
         {
-            // Define o preenchimento da barra baseado na porcentagem de vida (entre 0 e 1)
             imagemPreenchimento.fillAmount = vidaAtual / vidaMaxima;
         }
     }
@@ -72,6 +69,6 @@ public class VidaInimigo : MonoBehaviour
             anim.SetTrigger("Morrer");
         }
 
-        Destroy(gameObject, 3f); // Some com o monstro após 3 segundos
+        Destroy(gameObject, 3f); //monstro some em 3 segundos
     }
 }
