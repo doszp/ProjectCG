@@ -69,6 +69,6 @@ public class VidaInimigo : MonoBehaviour
             anim.SetTrigger("Morrer");
         }
 
-        Destroy(gameObject, 3f); //monstro some em 3 segundos
+        Destroy(gameObject, 5f); //monstro some em 3 segundos
     }
 }
