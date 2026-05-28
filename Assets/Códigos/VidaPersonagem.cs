@@ -6,7 +6,7 @@ public class VidaPersonagem : MonoBehaviour
     public float vidaMaxima = 100f;
     private float vidaAtual;
 
-    public ControladorBarraVida barraVidaUI;
+    public ControladorBarraDeVida barraVidaUI;
 
     [Header("Configurações de Renascimento")]
     [Tooltip("Arraste o objeto PontoSpawn aqui no Inspector do Unity")]
@@ -16,10 +16,13 @@ public class VidaPersonagem : MonoBehaviour
     private CharacterController controller;
     private bool estaMorto = false;
 
+    // PROPRIEDADE PÚBLICA: Permite que o script de Movimento saiba se o jogador está morto
+    public bool EstaMorto => estaMorto;
+
     void Start()
     {
         vidaAtual = vidaMaxima;
-        anim = GetComponent<Animator>();
+        anim = GetComponentInChildren<Animator>();
         controller = GetComponent<CharacterController>();
 
         if (barraVidaUI != null)
@@ -28,10 +31,9 @@ public class VidaPersonagem : MonoBehaviour
         }
     }
 
-    //jogador detecta o objeto que causa dano 
     private void OnControllerColliderHit(ControllerColliderHit hit)
     {
-        if (estaMorto) return; // Se já morreu, ignora novos danos enquanto cai
+        if (estaMorto) return;
 
         CausarDano obstaculo = hit.gameObject.GetComponent<CausarDano>();
 
@@ -68,28 +70,36 @@ public class VidaPersonagem : MonoBehaviour
     {
         estaMorto = true;
 
-        //animação morte 
+        // Ativa a animação de morte ("Morrer")
         if (anim != null)
         {
             anim.SetTrigger("Morrer");
         }
 
-        Debug.Log("O personagem morreu! Segurando no chão por 2 segundos...");
+        Debug.Log("O personagem morreu! Esperando a animação de queda por 2 segundos...");
 
-        //jogo espera 2 segundos com o boneco caído no chão
+        // Apenas espera 2 segundos travado no lugar enquanto a animação do Mixamo faz ele cair no chão
         yield return new WaitForSeconds(2f);
 
-        //2 segundos, desativa o controle e faz o teletransporte
+        // Faz o teletransporte para o ponto de renascimento após os 2 segundos
         if (pontoDeSpawn != null)
         {
+            // Desativa o controller temporariamente para permitir o teletransporte de posição
             if (controller != null) controller.enabled = false;
 
             transform.position = pontoDeSpawn.position;
 
+            // Reseta para a animação de pé parado
+            if (anim != null)
+            {
+                anim.Play("Idle", 0, 0f);
+            }
+
+            // Reativa o controller para voltar a andar no checkpoint
             if (controller != null) controller.enabled = true;
         }
 
-        //personagem curado, jogo recomeça
+        // Personagem curado, jogo recomeça
         vidaAtual = vidaMaxima;
         if (barraVidaUI != null)
         {
