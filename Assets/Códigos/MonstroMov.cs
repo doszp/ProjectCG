@@ -85,6 +85,7 @@ public class MonstroMov : MonoBehaviour
 
     private void atacar()
     {
+        if (morto) return;
         if (Time.time < proximoAtq) return;
 
         VidaPersonagem vidaPlayer =
@@ -119,6 +120,7 @@ public class MonstroMov : MonoBehaviour
         morto = true;
 
         anim.SetBool("Corre", false);
+        anim.ResetTrigger("Atacar");
         anim.SetTrigger("Morrer");
 
     }
