@@ -75,6 +75,12 @@ public class MonstroMov : MonoBehaviour
             anim.SetBool("Corre", false);
             atacar();
         }
+
+        if (Keyboard.current.mKey.wasPressedThisFrame)
+        {
+            morrer();
+        }
+
     }
 
     private void atacar()
