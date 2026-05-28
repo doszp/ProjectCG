@@ -488,6 +488,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EspadaDano
   danoDaEspada: 50
+  animadorJogador: {fileID: 1364963294}
 --- !u!54 &236829300
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -534,7 +535,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.3, y: 0.1, z: 0.1}
+  m_Size: {x: 0.25, y: 0.02, z: 0.02}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &259511516
 GameObject:
@@ -1035,6 +1036,7 @@ MonoBehaviour:
   player: {fileID: 1544811160}
   velocidade: 4
   ataque: 15
+  vida: 100
   distanciaAtq: 2
   distanciaRadar: 15
   tempoEntreAtq: 2
@@ -1353,6 +1355,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!95 &1364963294 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 7125932151757872008, guid: 8bf5fa6a04d0cdc41869a4601c176310, type: 3}
+  m_PrefabInstance: {fileID: 652691941}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1544811160 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6433907120492633329, guid: 8bf5fa6a04d0cdc41869a4601c176310, type: 3}

@@ -15,8 +15,6 @@ public class VidaPersonagem : MonoBehaviour
     private Animator anim;
     private CharacterController controller;
     private bool estaMorto = false;
-
-    // PROPRIEDADE PÚBLICA: Permite que o script de Movimento saiba se o jogador está morto
     public bool EstaMorto => estaMorto;
 
     void Start()
@@ -70,7 +68,7 @@ public class VidaPersonagem : MonoBehaviour
     {
         estaMorto = true;
 
-        // Ativa a animação de morte ("Morrer")
+        //animação de morte ("Morrer")
         if (anim != null)
         {
             anim.SetTrigger("Morrer");
@@ -78,10 +76,10 @@ public class VidaPersonagem : MonoBehaviour
 
         Debug.Log("O personagem morreu! Esperando a animação de queda por 2 segundos...");
 
-        // Apenas espera 2 segundos travado no lugar enquanto a animação do Mixamo faz ele cair no chão
+        //2 segundos travado no lugar enquanto a animação do Mixamo faz ele cair no chão
         yield return new WaitForSeconds(2f);
 
-        // Faz o teletransporte para o ponto de renascimento após os 2 segundos
+   
         if (pontoDeSpawn != null)
         {
             // Desativa o controller temporariamente para permitir o teletransporte de posição
