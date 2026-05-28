@@ -12,7 +12,7 @@ public class MonstroMov : MonoBehaviour
     [SerializeField] float distanciaAtq = 1.5f;
     [SerializeField] float distanciaRadar = 15f;
 
-    [SerializeField] float tempoEntreAtq = 2f;
+    [SerializeField] float tempoEntreAtq = 1f;
 
     private float proximoAtq = 0f;
     private bool morto = false;
@@ -46,6 +46,7 @@ public class MonstroMov : MonoBehaviour
         // player dentro do radar mas longe do ataque
         if (distancia > distanciaAtq)
         {
+            if (morto) return;
             Vector3 destino = new Vector3(
                 player.position.x,
                 transform.position.y,
@@ -70,7 +71,7 @@ public class MonstroMov : MonoBehaviour
         }
 
         // player perto o suficiente pra atacar
-        else if (vida > 0)
+        else if (!morto)
         { 
             anim.SetBool("Corre", false);
             atacar();
@@ -85,6 +86,8 @@ public class MonstroMov : MonoBehaviour
 
     private void atacar()
     {
+        if (morto) return;
+
         if (Time.time < proximoAtq) return;
 
         VidaPersonagem vidaPlayer =
@@ -92,6 +95,8 @@ public class MonstroMov : MonoBehaviour
 
         if (vidaPlayer != null)
         {
+            anim.SetBool("Corre", false);
+            anim.ResetTrigger("Morrer");
             anim.SetTrigger("Atacar");
 
             vidaPlayer.ReceberDano(ataque);
@@ -119,6 +124,7 @@ public class MonstroMov : MonoBehaviour
         morto = true;
 
         anim.SetBool("Corre", false);
+        anim.ResetTrigger("Atacar");
         anim.SetTrigger("Morrer");
 
     }
