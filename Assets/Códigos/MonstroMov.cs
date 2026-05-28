@@ -1,3 +1,4 @@
+using System.Runtime.InteropServices.WindowsRuntime;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -15,7 +16,9 @@ public class MonstroMov : MonoBehaviour
     [SerializeField] float tempoEntreAtq = 1f;
 
     private float proximoAtq = 0f;
+
     private bool morto = false;
+    private bool atacando = false;
 
     private Animator anim;
 
@@ -47,6 +50,7 @@ public class MonstroMov : MonoBehaviour
         if (distancia > distanciaAtq)
         {
             if (morto) return;
+            if (atacando) return;
             Vector3 destino = new Vector3(
                 player.position.x,
                 transform.position.y,
@@ -74,20 +78,19 @@ public class MonstroMov : MonoBehaviour
         else if (!morto)
         { 
             anim.SetBool("Corre", false);
+
             atacar();
         }
 
-        if (Keyboard.current.mKey.wasPressedThisFrame)
-        {
-            morrer();
-        }
+     
 
     }
 
     private void atacar()
     {
         if (morto) return;
-
+        if (atacando) return;
+        
         if (Time.time < proximoAtq) return;
 
         VidaPersonagem vidaPlayer =
@@ -95,6 +98,8 @@ public class MonstroMov : MonoBehaviour
 
         if (vidaPlayer != null)
         {
+            atacando = true;
+
             anim.SetBool("Corre", false);
             anim.ResetTrigger("Morrer");
             anim.SetTrigger("Atacar");
@@ -103,8 +108,15 @@ public class MonstroMov : MonoBehaviour
 
             proximoAtq = Time.time + tempoEntreAtq;
 
+            Invoke(nameof(terminarAtq), 2.3f); //espera 2.3 segundos pra terminar o ataque (tempo da animação)
+
             Debug.Log("Ataquei");
         }
+    }
+
+    private void terminarAtq()
+    {
+        atacando = false;
     }
 
     public void receberDano(float ataquePlayer)
