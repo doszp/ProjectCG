@@ -23,5 +23,14 @@ public class EspadaDano : MonoBehaviour
         {
             vidaDoMonstro.receberDano(danoDaEspada);
         }
+
+
+        Boss vidaBoss = other.GetComponent<Boss>();
+
+        if (vidaBoss != null)
+        {
+            vidaBoss.receberDano(danoDaEspada);
+        }
+        
     }
 }
