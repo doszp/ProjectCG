@@ -9,6 +9,9 @@ public class MonstroMov : MonoBehaviour
     [SerializeField] float velocidade = 4f;
     [SerializeField] float ataque = 20f;
     [SerializeField] float vida = 100f;
+    [SerializeField] GameObject efeitoMortePrefab; //o efeito de morte do monstro q vc queria ;)
+
+    public float VidaAtual => vida; //coloquei essa linha pra acessar com o BarraDeVidaInimigo ;)
 
     [SerializeField] float distanciaAtq = 1.5f;
     [SerializeField] float distanciaRadar = 15f;
@@ -159,5 +162,13 @@ public class MonstroMov : MonoBehaviour
         anim.ResetTrigger("Atacar");
         anim.SetTrigger("Morrer");
 
+        //instancia o efeito de morte
+        if (efeitoMortePrefab != null)
+        {
+            Instantiate(efeitoMortePrefab, transform.position, Quaternion.identity);
+        }
+
+        //coloquei pra sumir depois de 3 segundos q foi morto :) RIP monstrinho, nao iremos esquecer de seu sacrificio
+        Destroy(gameObject, 4f);
     }
 }

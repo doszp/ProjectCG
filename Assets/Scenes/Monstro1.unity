@@ -436,7 +436,7 @@ GameObject:
   - component: {fileID: 259511517}
   - component: {fileID: 259511519}
   - component: {fileID: 259511518}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Fundo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -477,7 +477,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.3490566, g: 0.25666302, b: 0.15970987, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -585,7 +585,7 @@ GameObject:
   - component: {fileID: 429843281}
   - component: {fileID: 429843283}
   - component: {fileID: 429843282}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Preenchimento
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -625,7 +625,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 0.6415094, g: 0, b: 0, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -775,6 +775,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 30773af02220b234c969ebac706ee007, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1057936046}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 30773af02220b234c969ebac706ee007, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1057936052}
   m_SourcePrefab: {fileID: 100100000, guid: 30773af02220b234c969ebac706ee007, type: 3}
 --- !u!4 &652151417 stripped
 Transform:
@@ -899,7 +902,7 @@ GameObject:
   - component: {fileID: 913964379}
   - component: {fileID: 913964378}
   - component: {fileID: 913964377}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: CanvasVidaInimigo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -933,7 +936,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 913964375}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
   m_Name: 
@@ -1011,6 +1014,7 @@ MonoBehaviour:
   velocidade: 4
   ataque: 15
   vida: 100
+  efeitoMortePrefab: {fileID: 5218869810493205121, guid: dce4acf1a13c9da4681704e57243f0b7, type: 3}
   distanciaAtq: 2
   distanciaRadar: 15
   tempoEntreAtq: 2
@@ -1061,7 +1065,7 @@ CapsuleCollider:
   m_Enabled: 1
   serializedVersion: 2
   m_Radius: 0.5
-  m_Height: 2.5
+  m_Height: 2.3
   m_Direction: 1
   m_Center: {x: 0, y: 1, z: 0}
 --- !u!4 &1057936050 stripped
@@ -1069,6 +1073,20 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 30773af02220b234c969ebac706ee007, type: 3}
   m_PrefabInstance: {fileID: 500413660}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1057936052
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1057936045}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d9c91771c8fb834288aed44a1ed86ed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BarraVidaInimigo
+  scriptMonstro: {fileID: 1057936046}
+  imagemPreenchimento: {fileID: 429843282}
 --- !u!1 &1066640412
 GameObject:
   m_ObjectHideFlags: 0
