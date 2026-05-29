@@ -18,7 +18,7 @@ public class MonstroMov : MonoBehaviour
     private float proximoAtq = 0f;
 
     private bool morto = false;
-    private bool atacando = false;
+    private bool atacando = false; //botei pra ele parar de atacar correndo
 
     private Animator anim;
 
@@ -30,6 +30,17 @@ public class MonstroMov : MonoBehaviour
     void Update()
     {
 
+        if (Keyboard.current.mKey.wasPressedThisFrame)
+        {
+            morrer();
+        }
+
+        if (Keyboard.current.kKey.wasPressedThisFrame)
+        {
+            receberDano(25);
+        }
+
+        if (vida <=0) return;
         if (morto) return;
 
         if (player == null) return;
@@ -88,6 +99,9 @@ public class MonstroMov : MonoBehaviour
 
     private void atacar()
     {
+
+        //Debug.Log("atacar chamado | morto = " + morto);
+
         if (morto) return;
         if (atacando) return;
         
@@ -116,6 +130,7 @@ public class MonstroMov : MonoBehaviour
 
     private void terminarAtq()
     {
+        if (morto) return;
         atacando = false;
     }
 
@@ -124,16 +139,21 @@ public class MonstroMov : MonoBehaviour
         if (morto) return;
 
         vida -= ataquePlayer;
-        Debug.Log("me batero");
+
+        Debug.Log("vida"+ vida);
         if(vida <= 0)
         {
+            vida = 0;
             morrer();
+            return;
         }
     }
 
     public void morrer()
     {
+
         morto = true;
+        atacando = false;
 
         anim.SetBool("Corre", false);
         anim.ResetTrigger("Atacar");
