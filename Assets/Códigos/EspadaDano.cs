@@ -13,15 +13,15 @@ public class EspadaDano : MonoBehaviour
 
             if (estadoAtual.IsName("Idle") || estadoAtual.IsName("Running"))
             {
-                return;
+                return; //a espada sá machuca na animacao de ataque
             }
         }
 
-        VidaInimigo vidaDoMonstro = other.GetComponent<VidaInimigo>();
+        MonstroMov vidaDoMonstro = other.GetComponent<MonstroMov>();
 
         if (vidaDoMonstro != null)
         {
-            vidaDoMonstro.TomarDano(danoDaEspada);
+            vidaDoMonstro.receberDano(danoDaEspada);
         }
     }
 }

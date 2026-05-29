@@ -15,7 +15,7 @@ public class MovimentoJogador : MonoBehaviour
     [SerializeField] float rapidez = 5f;
     [SerializeField] float gravidade = 10f;
     [SerializeField] float forçaPulo = 5f;
-    [SerializeField] float accelMovimento = 0.1f;
+    [SerializeField] float accelMovimento = 0.02f;
 
     Vector2 dirMovimento;
     float velocidadeVertical = 0;
@@ -82,7 +82,11 @@ public class MovimentoJogador : MonoBehaviour
         if (noChao)
         {
             // Jogador pode pular denovo e a velocidade vertical é definida para 0.
-            velocidadeVertical = 0;
+            if (velocidadeVertical < 0)
+            {
+                velocidadeVertical = -2f;
+            }
+
             jaPulou = false;
 
             // Pulo do jogador

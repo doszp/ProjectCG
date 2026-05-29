@@ -775,9 +775,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 30773af02220b234c969ebac706ee007, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1057936046}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 30773af02220b234c969ebac706ee007, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1057936051}
   m_SourcePrefab: {fileID: 100100000, guid: 30773af02220b234c969ebac706ee007, type: 3}
 --- !u!4 &652151417 stripped
 Transform:
@@ -819,6 +816,10 @@ PrefabInstance:
     - target: {fileID: 3760257847734923713, guid: 8bf5fa6a04d0cdc41869a4601c176310, type: 3}
       propertyPath: m_LocalPosition.z
       value: 0.516
+      objectReference: {fileID: 0}
+    - target: {fileID: 5140102868318725275, guid: 8bf5fa6a04d0cdc41869a4601c176310, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5140102868318725275, guid: 8bf5fa6a04d0cdc41869a4601c176310, type: 3}
       propertyPath: barraVidaUI
@@ -1068,20 +1069,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 30773af02220b234c969ebac706ee007, type: 3}
   m_PrefabInstance: {fileID: 500413660}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1057936051
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1057936045}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c10a96ebb802c054faedaa6731ddc73a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::VidaInimigo
-  vidaMaxima: 100
-  imagemPreenchimento: {fileID: 429843282}
 --- !u!1 &1066640412
 GameObject:
   m_ObjectHideFlags: 0
