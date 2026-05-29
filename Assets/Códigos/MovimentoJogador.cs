@@ -15,7 +15,7 @@ public class MovimentoJogador : MonoBehaviour
     [SerializeField] float rapidez = 5f;
     [SerializeField] float gravidade = 10f;
     [SerializeField] float forçaPulo = 5f;
-    [SerializeField] float accelMovimento = 0.1f;
+    [SerializeField] float accelMovimento = 0.02f;
 
     Vector2 dirMovimento;
     float velocidadeVertical = 0;
