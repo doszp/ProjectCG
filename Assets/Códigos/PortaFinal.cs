@@ -3,37 +3,71 @@ using UnityEngine.InputSystem;
 
 public class PortaFinal : MonoBehaviour
 {
-    [SerializeField] bool playerPerto = false;
+    [Header("Configurações de Interação")]
+    [SerializeField] private bool playerPerto = false;
+
+    [Header("Interface de Transição")]
+    // Arraste a 'TelaTransicao' (imagem preta) para cá no Inspector
+    [SerializeField] private GameObject painelTransicaoUI;
+
+    void Start()
+    {
+        // Garante que a tela comece desligada quando o jogo iniciar
+        if (painelTransicaoUI != null)
+        {
+            painelTransicaoUI.SetActive(false);
+        }
+    }
 
     void Update()
     {
-        // Se o player estiver perto e apertar F
+        // Se o jogador estiver perto da porta e apertar F
         if (playerPerto && Keyboard.current.fKey.wasPressedThisFrame)
         {
-            // Busca o jogador para olhar o inventário dele
             GameObject player = GameObject.FindGameObjectWithTag("Player");
-            InventarioJogador inventario = player.GetComponent<InventarioJogador>();
 
-            if (inventario != null && inventario.temChaveProximaFase)
+            if (player != null)
             {
-                Debug.Log("Abrindo porta para a segunda fase!");
-                // Aqui você pode tocar uma animação ou apenas sumir com a porta
-                gameObject.SetActive(false);
-            }
-            else
-            {
-                Debug.Log("Você ainda não tem a chave do Boss!");
+                InventarioJogador inventario = player.GetComponent<InventarioJogador>();
+
+                if (inventario != null)
+                {
+                    if (inventario.temChaveProximaFase)
+                    {
+                        Debug.Log("Chave aceita! Ativando transição de fase...");
+
+                        // Liga a tela preta com a mensagem na tela do jogador!
+                        if (painelTransicaoUI != null)
+                        {
+                            painelTransicaoUI.SetActive(true);
+                        }
+
+                        // Opcional: Faz a porta 3D sumir já que ela "abriu"
+                        gameObject.SetActive(false);
+                    }
+                    else
+                    {
+                        Debug.LogWarning("A porta está trancada! Você precisa da chave do Boss.");
+                    }
+                }
             }
         }
     }
 
     void OnTriggerEnter(Collider outro)
     {
-        if (outro.CompareTag("Player")) playerPerto = true;
+        if (outro.CompareTag("Player"))
+        {
+            playerPerto = true;
+            Debug.Log("Perto da porta! Aperte F para usar a chave.");
+        }
     }
 
     void OnTriggerExit(Collider outro)
     {
-        if (outro.CompareTag("Player")) playerPerto = false;
+        if (outro.CompareTag("Player"))
+        {
+            playerPerto = false;
+        }
     }
 }
