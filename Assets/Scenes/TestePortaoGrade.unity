@@ -2917,6 +2917,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MovimentoGrade
   alturaSubida: 5
   velocidade: 2
+  scriptDoBoss: {fileID: 1380434121}
+  tempoEsperaBoss: 1.5
 --- !u!65 &924175633
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -4028,11 +4030,11 @@ RectTransform:
   - {fileID: 1937886506}
   m_Father: {fileID: 1981699285}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 178.5, y: 181.8}
+  m_AnchorMin: {x: 1, y: 1}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: -1.3999939}
   m_SizeDelta: {x: 230, y: 15}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_Pivot: {x: 1, y: 1}
 --- !u!114 &1706991560
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4251,6 +4253,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AlavancaGrade
   gradeAlvo: {fileID: 924175629}
+  scriptDoBoss: {fileID: 0}
   playerPerto: 0
   parteQueGira: {fileID: 704765436}
   angulo: 10
@@ -4478,11 +4481,11 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1706991559}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 1, y: 1}
+  m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -0.9000015, y: -2.600006}
-  m_SizeDelta: {x: 230, y: 10}
-  m_Pivot: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: -0.1000061}
+  m_SizeDelta: {x: 30, y: -5}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1937886507
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4667,11 +4670,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 620787939591555165, guid: 20fef6505453a014cab09d35599adc2b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 2.78
+      value: -5.72
       objectReference: {fileID: 0}
     - target: {fileID: 620787939591555165, guid: 20fef6505453a014cab09d35599adc2b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.1267
+      value: -1.03
       objectReference: {fileID: 0}
     - target: {fileID: 620787939591555165, guid: 20fef6505453a014cab09d35599adc2b, type: 3}
       propertyPath: m_LocalPosition.z
@@ -4711,7 +4714,15 @@ PrefabInstance:
       objectReference: {fileID: 1544811160}
     - target: {fileID: 4907263505510190312, guid: 20fef6505453a014cab09d35599adc2b, type: 3}
       propertyPath: m_Height
-      value: 1.7
+      value: 1.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 4907263505510190312, guid: 20fef6505453a014cab09d35599adc2b, type: 3}
+      propertyPath: m_Center.y
+      value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 4907263505510190312, guid: 20fef6505453a014cab09d35599adc2b, type: 3}
+      propertyPath: m_Direction
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

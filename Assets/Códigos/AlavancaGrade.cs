@@ -5,6 +5,7 @@ public class AlavancaGrade : MonoBehaviour
 {
     // Atualizado para conversar com o seu script MovimentoGrade
     [SerializeField] MovimentoGrade gradeAlvo;
+    [SerializeField] Boss scriptDoBoss; //adicionada
     [SerializeField] bool playerPerto = false;
 
     [SerializeField] Transform parteQueGira;
@@ -30,6 +31,11 @@ public class AlavancaGrade : MonoBehaviour
             if (gradeAlvo != null)
             {
                 gradeAlvo.AtivarGrade();
+            }
+            //adicionada
+            if (scriptDoBoss != null)
+            {
+                scriptDoBoss.ActivarBoss();
             }
         }
 

@@ -6,6 +6,12 @@ public class MovimentoGrade : MonoBehaviour
     [SerializeField] float alturaSubida = 5.0f;
     [SerializeField] float velocidade = 2.0f;
 
+    //adicionad para grade conhocer boss
+    [Header("Gatilho do Boss")]
+    [SerializeField] Boss scriptDoBoss;
+
+    [SerializeField] float tempoEsperaBoss = 1.5f; //adicionada para boss esperar a grade subir toda antes de ativar
+
     private Vector3 posicaoInicial;
     private Vector3 posicaoFinal;
     private bool deveAbrir = false;
@@ -31,5 +37,20 @@ public class MovimentoGrade : MonoBehaviour
     {
         deveAbrir = true;
         Debug.Log("Sinal recebido! A grade está subindo.");
+
+        //adicionada para esperar a grade subir ate certa altura antes de ativar o boss
+        Invoke(nameof(ChamarBossAposEspera), tempoEsperaBoss);
+    }
+    //adicionada: grade ativa, espera, boss ativa
+    private void ChamarBossAposEspera()
+    {
+        if (scriptDoBoss != null)
+        {
+            scriptDoBoss.ActivarBoss();
+        }
+        else
+        {
+            Debug.LogError("Ei! Você esqueceu de arrastar o Boss1 para o Inspector da Grade!");
+        }
     }
 }

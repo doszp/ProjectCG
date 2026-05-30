@@ -25,6 +25,8 @@ public class Boss : MonoBehaviour
 
     private Animator anim;
 
+    private bool portaoAberto = false; //adicionei;)
+
     void Start()
     {
         anim = GetComponent<Animator>();
@@ -33,6 +35,8 @@ public class Boss : MonoBehaviour
 
     void Update()
     {
+
+        if (!portaoAberto) return; //adicionei ;)
 
         if (Keyboard.current.mKey.wasPressedThisFrame)
         {
@@ -99,6 +103,12 @@ public class Boss : MonoBehaviour
 
      
 
+    }
+    //a alavanca/portão chamar para liberar o Boss ;) adicionei ;)
+    public void ActivarBoss()
+    {
+        portaoAberto = true;
+        Debug.Log("O portão abriu! O Boss acordou!");
     }
 
     private void atacar()
