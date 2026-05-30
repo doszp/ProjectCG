@@ -32,11 +32,6 @@ public class AlavancaGrade : MonoBehaviour
             {
                 gradeAlvo.AtivarGrade();
             }
-            //adicionada
-            if (scriptDoBoss != null)
-            {
-                scriptDoBoss.ActivarBoss();
-            }
         }
 
         if (ativada)

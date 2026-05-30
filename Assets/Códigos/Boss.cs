@@ -10,6 +10,10 @@ public class Boss : MonoBehaviour
     [SerializeField] float ataque = 20f;
     [SerializeField] float vida = 1000f;
 
+    //adicionei para ele soltar a chave quando morrer
+    [Header("Drops")]
+    public GameObject prefabChave;
+
     public float VidaAtual => vida;//adicionei ;)
 
     [SerializeField] float distanciaAtq = 3f;
@@ -215,6 +219,16 @@ public class Boss : MonoBehaviour
         {
             col.enabled = false;
         }
+        //adicionei;) chave brota chão onde boss morreu
+        if (prefabChave != null)
+        {
+            Vector3 posicaoDrop = transform.position + new Vector3(0, 1f, 0);
 
+            GameObject chaveClonada = Instantiate(prefabChave, posicaoDrop, prefabChave.transform.rotation);
+
+            chaveClonada.transform.localScale = prefabChave.transform.localScale;
+
+            Debug.Log("Chave clonada com tamanho e rotação idênticos ao Prefab!");
+        }
     }
 }
