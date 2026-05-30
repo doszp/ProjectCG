@@ -14,6 +14,9 @@ public class Boss : MonoBehaviour
     [Header("Drops")]
     public GameObject prefabChave;
 
+    //adicionei para mostrar a barra de vida do Boss 
+    [Header("Interface do Boss")]
+    [SerializeField] GameObject barraDeVidaUI;
     public float VidaAtual => vida;//adicionei ;)
 
     [SerializeField] float distanciaAtq = 3f;
@@ -34,6 +37,12 @@ public class Boss : MonoBehaviour
     void Start()
     {
         anim = GetComponent<Animator>();
+
+        //adicionei ;)
+        if (barraDeVidaUI != null)
+        {
+            barraDeVidaUI.SetActive(false); //esconde a barra ao iniciar o jogo
+        }
 
     }
 
@@ -108,11 +117,18 @@ public class Boss : MonoBehaviour
      
 
     }
-    //a alavanca/portão chamar para liberar o Boss ;) adicionei ;)
+    //a alavanca/portão chamar para liberar o Boss, adicionei ;)
     public void ActivarBoss()
     {
         portaoAberto = true;
         Debug.Log("O portão abriu! O Boss acordou!");
+        //faz a barra de vida aparecer quando o Boss for ativado
+        if (barraDeVidaUI != null)
+        {
+            barraDeVidaUI.SetActive(true);
+        }
+
+        Debug.Log("Boss acordou e barra de vida ativada!");
     }
 
     private void atacar()
@@ -222,13 +238,18 @@ public class Boss : MonoBehaviour
         //adicionei;) chave brota chão onde boss morreu
         if (prefabChave != null)
         {
-            Vector3 posicaoDrop = transform.position + new Vector3(0, 1f, 0);
+            Vector3 posicaoDrop = transform.position + new Vector3(0, 1.8f, 0);
 
             GameObject chaveClonada = Instantiate(prefabChave, posicaoDrop, prefabChave.transform.rotation);
 
             chaveClonada.transform.localScale = prefabChave.transform.localScale;
 
-            Debug.Log("Chave clonada com tamanho e rotação idênticos ao Prefab!");
+            Debug.Log("Boss derrotado! Chave flutuando aguardando o comando F.");
         }
+        if (barraDeVidaUI != null)
+        {
+            barraDeVidaUI.SetActive(false); //some com a barra quando o boss morre ;)
+        }
+        Destroy(gameObject, 3f);
     }
 }
