@@ -10,6 +10,8 @@ public class Boss : MonoBehaviour
     [SerializeField] float ataque = 20f;
     [SerializeField] float vida = 1000f;
 
+    public float VidaAtual => vida;//adicionei ;)
+
     [SerializeField] float distanciaAtq = 3f;
     [SerializeField] float distanciaRadar = 30f;
 
