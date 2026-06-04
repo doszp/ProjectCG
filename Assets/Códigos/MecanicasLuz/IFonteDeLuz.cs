@@ -1,6 +1,8 @@
 using UnityEngine;
 
-public class IFonteDeLuz
+public interface IFonteDeLuz
 {
-    
+    public float IntensidadeLuz { get; }    
+    public Transform TransformDaFonte { get; }
+    public Fogueira? FogueiraRelacionada { get; }    
 }

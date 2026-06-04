@@ -8,9 +8,13 @@ public class InteracaoJogador : MonoBehaviour
     Collider AreaDeInteraçãoAtual;
     IInteragivel InteragivelAtual;
 
+    [SerializeField] GameObject InteractUI;
+
     private void Awake()
     {
         InteraçãoInput = InputSystem.actions.FindAction("Interagir");
+
+        FimDeInteração(); // Garante que o UI de interação comece desativado, evitando bugs de aparecer o UI sem ter um Interagível por perto
     }
 
     public void Update()
@@ -30,19 +34,20 @@ public class InteracaoJogador : MonoBehaviour
     // Quando o Interagível avisa que aquela interação acabou ou que não é mais possível interagir 
     public void FimDeInteração()
     {
-
+        RemoverInteraçãoUI();
     }
 
     // Usado como um feedback visual que o jogador pode interagir com um interágível
     private void SetarInteraçãoUI()
     {
-
+        InteractUI.transform.position = InteragivelAtual.InteragivelLabelPosition;
+        InteractUI.SetActive(true);
     }
 
     // Usado como um feedback visual que o jogador não pode mais interagir com um interágível
     private void RemoverInteraçãoUI()
     {
-
+        InteractUI.SetActive(false);
     }
 
 
@@ -50,13 +55,11 @@ public class InteracaoJogador : MonoBehaviour
     {
         other.transform.TryGetComponent<IInteragivel>(out IInteragivel interagivel);
 
-        if (interagivel != null)
+        if (interagivel != null && interagivel.Interagivel == true)
         {
             AreaDeInteraçãoAtual = other;
             InteragivelAtual = interagivel;
-            SetarInteraçãoUI();
-
-            Debug.Log("Entrou na área de interação de um interagível");
+            SetarInteraçãoUI();            
         }
     }
 
@@ -68,9 +71,7 @@ public class InteracaoJogador : MonoBehaviour
         {
             AreaDeInteraçãoAtual = null;
             InteragivelAtual = null;
-            RemoverInteraçãoUI();
-
-            Debug.Log("Saiu da área de interação de um interagível");
+            RemoverInteraçãoUI();            
         }
     }
 
