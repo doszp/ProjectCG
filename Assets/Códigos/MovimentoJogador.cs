@@ -16,7 +16,7 @@ public class MovimentoJogador : MonoBehaviour
     [SerializeField] float forçaPulo = 5f;
     [SerializeField] float accelMovimento = 0.1f;
 
-    
+    [SerializeField] LayerMask chaoLayer; // Layer usada para identificar o tipo de coisas que o jogador pode andar; Evita que o Raycast detecte Colliders Triggers
 
 
     Vector2 dirMovimento;        
@@ -50,7 +50,7 @@ public class MovimentoJogador : MonoBehaviour
 
         // Usado para verificar se o jogador está ou não no Chao, usando um BoxCast para detectar colisões com o chão. 
         Vector3 caixaPe = new(controller.bounds.extents.x, 0.001f, controller.bounds.extents.z);
-        noChao = Physics.BoxCast(controller.bounds.center, caixaPe, Vector3.down, out RaycastHit hitInfo, Quaternion.identity, controller.bounds.extents.y + 0.1f);
+        noChao = Physics.BoxCast(controller.bounds.center, caixaPe, Vector3.down, out RaycastHit hitInfo, Quaternion.identity, controller.bounds.extents.y + 0.1f, chaoLayer);
 
         Vector3 movimentoHorizontalAlvo = new();
         movimentoHorizontalAlvo.x = dirMovimento.x * rapidez;
