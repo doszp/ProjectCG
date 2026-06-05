@@ -1,0 +1,109 @@
+using UnityEngine;
+using System.Collections;
+
+public class VidaPersonagem : MonoBehaviour
+{
+    public float vidaMaxima = 100f;
+    private float vidaAtual;
+
+    public ControladorBarraDeVida barraVidaUI;
+
+    [Header("Configurações de Renascimento")]
+    [Tooltip("Arraste o objeto PontoSpawn aqui no Inspector do Unity")]
+    public Transform pontoDeSpawn;
+
+    private Animator anim;
+    private CharacterController controller;
+    private bool estaMorto = false;
+    public bool EstaMorto => estaMorto;
+
+    void Start()
+    {
+        vidaAtual = vidaMaxima;
+        anim = GetComponentInChildren<Animator>();
+        controller = GetComponent<CharacterController>();
+
+        if (barraVidaUI != null)
+        {
+            barraVidaUI.AtualizarBarraVida(vidaAtual, vidaMaxima);
+        }
+    }
+
+    private void OnControllerColliderHit(ControllerColliderHit hit)
+    {
+        if (estaMorto) return;
+
+        CausarDano obstaculo = hit.gameObject.GetComponent<CausarDano>();
+
+        if (obstaculo != null)
+        {
+            ReceberDano(obstaculo.quantidadeDano);
+        }
+    }
+
+    public void ReceberDano(float quantidadeDano)
+    {
+        if (estaMorto) return;
+
+        vidaAtual -= quantidadeDano;
+        vidaAtual = Mathf.Clamp(vidaAtual, 0f, vidaMaxima);
+
+        if (barraVidaUI != null)
+        {
+            barraVidaUI.AtualizarBarraVida(vidaAtual, vidaMaxima);
+        }
+
+        if (vidaAtual <= 0)
+        {
+            Morrer();
+        }
+    }
+
+    void Morrer()
+    {
+        StartCoroutine(RotinaMorte());
+    }
+
+    IEnumerator RotinaMorte()
+    {
+        estaMorto = true;
+
+        //animação de morte ("Morrer")
+        if (anim != null)
+        {
+            anim.SetTrigger("Morrer");
+        }
+
+        Debug.Log("O personagem morreu! Esperando a animação de queda por 2 segundos...");
+
+        //2 segundos travado no lugar enquanto a animação do Mixamo faz ele cair no chão
+        yield return new WaitForSeconds(2f);
+
+   
+        if (pontoDeSpawn != null)
+        {
+            // Desativa o controller temporariamente para permitir o teletransporte de posição
+            if (controller != null) controller.enabled = false;
+
+            transform.position = pontoDeSpawn.position;
+
+            // Reseta para a animação de pé parado
+            if (anim != null)
+            {
+                anim.Play("Idle", 0, 0f);
+            }
+
+            // Reativa o controller para voltar a andar no checkpoint
+            if (controller != null) controller.enabled = true;
+        }
+
+        // Personagem curado, jogo recomeça
+        vidaAtual = vidaMaxima;
+        if (barraVidaUI != null)
+        {
+            barraVidaUI.AtualizarBarraVida(vidaAtual, vidaMaxima);
+        }
+
+        estaMorto = false;
+    }
+}
