@@ -282,6 +282,17 @@
                 },
                 {
                     "name": "",
+                    "id": "b97691d7-fced-49f7-af88-a2722832a9fb",
+                    "path": "<Gamepad>/buttonNorth",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Interagir",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "b56487cc-a1bc-4912-8534-9fe7719bb3cd",
                     "path": "<Keyboard>/e",
                     "interactions": "",

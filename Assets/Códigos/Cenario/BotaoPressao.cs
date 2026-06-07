@@ -7,9 +7,7 @@ public class BotaoPressao : MonoBehaviour
     public Vector3 deslocamentoAoPressionar = new Vector3(0, -0.05f, 0); // botao "afunda"
 
     [Header("Configurações da Porta")]
-    public GameObject porta; 
-    public Vector3 posicaoPortaAberta; 
-    public float velocidadePorta = 2f;
+    [SerializeField] ObjetoMovel Porta;
 
     private Vector3 posicaoOriginalBotao;
     private bool estaAtivado = false;
@@ -24,28 +22,16 @@ public class BotaoPressao : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         //verifica objeto entrou no sensor Tag "Caixa"
-        if (other.CompareTag("Caixa") && !estaAtivado)
+        if (!estaAtivado)
         {
             estaAtivado = true;
+            Porta.Mover();
 
             //efeito visual de clique
             if (parteMovelBotao != null)
                 parteMovelBotao.transform.localPosition = posicaoOriginalBotao + deslocamentoAoPressionar;
 
             Debug.Log("Botão pressionado pela Caixa!");
-        }
-    }
-
-    void Update()
-    {
-        // botão ativado, move porta 
-        if (estaAtivado && porta != null)
-        {
-            porta.transform.localPosition = Vector3.Lerp(
-                porta.transform.localPosition,
-                posicaoPortaAberta,
-                Time.deltaTime * velocidadePorta
-            );
         }
     }
 }

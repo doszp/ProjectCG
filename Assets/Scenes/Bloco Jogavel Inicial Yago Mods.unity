@@ -3751,6 +3751,7 @@ MonoBehaviour:
   gravidade: 10
   "for\xE7aPulo": 9
   accelMovimento: 0.15
+  tempoEntreAtaques: 0.7
   chaoLayer:
     serializedVersion: 2
     m_Bits: 51
