@@ -8,14 +8,17 @@ public class VidaPersonagem : MonoBehaviour
 
     public ControladorBarraDeVida barraVidaUI;
 
-    [Header("Configurações de Renascimento")]
-    [Tooltip("Arraste o objeto PontoSpawn aqui no Inspector do Unity")]
-    public Transform pontoDeSpawn;
+    [SerializeField] private GameManager gameManager;
 
     private Animator anim;
     private CharacterController controller;
     private bool estaMorto = false;
     public bool EstaMorto => estaMorto;
+
+    private void Awake()
+    {
+        GameManager.SetGameManager(ref gameManager);
+    }
 
     void Start()
     {
@@ -31,7 +34,8 @@ public class VidaPersonagem : MonoBehaviour
 
     private void OnControllerColliderHit(ControllerColliderHit hit)
     {
-        if (estaMorto) return;
+        if (estaMorto) 
+            return;
 
         CausarDano obstaculo = hit.gameObject.GetComponent<CausarDano>();
 
@@ -43,7 +47,8 @@ public class VidaPersonagem : MonoBehaviour
 
     public void ReceberDano(float quantidadeDano)
     {
-        if (estaMorto) return;
+        if (estaMorto) 
+            return;
 
         vidaAtual -= quantidadeDano;
         vidaAtual = Mathf.Clamp(vidaAtual, 0f, vidaMaxima);
@@ -80,12 +85,13 @@ public class VidaPersonagem : MonoBehaviour
         yield return new WaitForSeconds(2f);
 
    
-        if (pontoDeSpawn != null)
+        if (gameManager.CheckpointAtual != null)
         {
             // Desativa o controller temporariamente para permitir o teletransporte de posição
-            if (controller != null) controller.enabled = false;
+            if (controller != null) 
+                controller.enabled = false;
 
-            transform.position = pontoDeSpawn.position;
+            transform.position = gameManager.CheckpointAtual.SpawnPointPos;
 
             // Reseta para a animação de pé parado
             if (anim != null)
@@ -94,7 +100,13 @@ public class VidaPersonagem : MonoBehaviour
             }
 
             // Reativa o controller para voltar a andar no checkpoint
-            if (controller != null) controller.enabled = true;
+            if (controller != null) 
+                controller.enabled = true;
+        }
+        else
+        {
+            Debug.LogError("ERRO CRÍTICO: O jogador não tem spawnpoint para respawnar; ignorando respawn");
+            yield break;
         }
 
         // Personagem curado, jogo recomeça
