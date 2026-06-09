@@ -2,7 +2,7 @@ using System.Runtime.InteropServices.WindowsRuntime;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class MonstroMov : MonoBehaviour
+public class MonstroMov : MonoBehaviour, ITomoDano
 {
     [SerializeField] Transform player;
 
@@ -100,6 +100,20 @@ public class MonstroMov : MonoBehaviour
 
     }
 
+
+    public float AplicarImpacto(float quantiaDeDano)
+    {
+        receberDano(quantiaDeDano);
+        return quantiaDeDano;
+    }
+
+    public float AplicarDano(float quantiaDeDano)
+    {
+        receberDano(quantiaDeDano);
+        return quantiaDeDano;
+    }
+
+
     private void atacar()
     {
 
@@ -171,4 +185,5 @@ public class MonstroMov : MonoBehaviour
         //coloquei pra sumir depois de 3 segundos q foi morto :) RIP monstrinho, nao iremos esquecer de seu sacrificio
         Destroy(gameObject, 4f);
     }
+    
 }
