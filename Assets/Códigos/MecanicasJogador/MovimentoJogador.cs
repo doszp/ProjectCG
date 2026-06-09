@@ -12,11 +12,9 @@ public class MovimentoJogador : MonoBehaviour
     InputAction inputCair;
     InputAction inputAtacar; // VARIÁVEL ADICIONADA PARA O ATAQUE
 
-
     [SerializeField] float rapidez = 5f;
     [SerializeField] float gravidade = 10f;
     [SerializeField] float forçaPulo = 5f;
-
 
     [SerializeField] float accelMovimento = 0.02f;
 
@@ -66,6 +64,7 @@ public class MovimentoJogador : MonoBehaviour
     {
         // Se o controller estiver desligado ou não existir, para o código na hora
         // Isso evita que o BoxCast tente ler os 'bounds' vazios e trave o Unity!
+        Vector3 VelocidadePlataforma = Vector3.zero;
 
         if (controller == null || !controller.enabled)
         {
@@ -73,16 +72,8 @@ public class MovimentoJogador : MonoBehaviour
                 anim.SetFloat("VelH", 0f);
             return;
         }
-
-        // VERIFICA SE ESTÁ MORTO pelo script de vida
-        VidaPersonagem vida = GetComponent<VidaPersonagem>();
-        if (vida != null && vida.EstaMorto)
-        {
-            if (anim != null) 
-                anim.SetFloat("VelH", 0f);
-            return;
-        }
-
+        
+        EnquantoMorto();
 
         var inputJogador = inputMover.ReadValue<Vector2>(); // Lê o valor de WASD do jogador; A-D são o eixo x do vetor e W-S são o eixo y do vetor.
         dirMovimento = inputJogador.x * Vector3.right;
@@ -91,19 +82,23 @@ public class MovimentoJogador : MonoBehaviour
         Vector3 caixaPe = new(controller.bounds.extents.x, 0.001f, controller.bounds.extents.z);
         noChao = Physics.BoxCast(controller.bounds.center, caixaPe, Vector3.down, out RaycastHit hitInfo, Quaternion.identity, controller.bounds.extents.y + 0.1f, chaoLayer);
 
+        // Verifica se o jogador está em cima de uma plataforma móvel; Se sim,
+        // adiciona a velocidade da plataforma móvel à velocidade do jogador, para que ele se mova junto com a plataforma.
+        if (noChao && hitInfo.collider.transform.TryGetComponent(out PlataformaMovelColisor plataforma))
+        {
+            VelocidadePlataforma = plataforma.PlataformaMovel.VelocidadeAtual;
+        }
+
         Vector3 movimentoHorizontalAlvo = new();
         movimentoHorizontalAlvo.x = dirMovimento.x * rapidez;
 
         // Serve para adicionar uma aceleração suave ao movimento, evitando mudanças bruscas de velocidade
         velocidadePlanarAtual = Vector3.SmoothDamp(velocidadePlanarAtual, movimentoHorizontalAlvo, ref velocidadePlanarSuavização, accelMovimento);
 
-
+        // Serve para parar totalmente o jogador quando a velocidade for muito baixa, evitando movimentos indesejados.
+        // É necessário pois o SmoothDamp nunca chega exatamente à 0, só se aproxima disso;
         if (velocidadePlanarAtual.magnitude <= 1e-3f)
-        {
-            velocidadePlanarAtual = Vector3.zero; // Serve para parar totalmente o jogador quando a velocidade for muito baixa, evitando movimentos indesejados.
-            // É necessário pois o SmoothDamp nunca chega exatamente à 0, só se aproxima disso;
-        }
-
+            velocidadePlanarAtual = Vector3.zero;
 
         if (noChao)
         {
@@ -112,7 +107,6 @@ public class MovimentoJogador : MonoBehaviour
             {
                 velocidadeVertical = -2f;
             }
-
 
             jaPulou = false;
 
@@ -128,35 +122,13 @@ public class MovimentoJogador : MonoBehaviour
             velocidadeVertical -= gravidade * Time.deltaTime;
         }
 
-        if (dirMovimento.x < 0 && !flip)
-        {
-            transformModel.Rotate(Vector3.up * 180);
-            flip = true;
-        }
-        else if (dirMovimento.x > 0 && flip)
-        {
-            transformModel.Rotate(Vector3.up * 180);
-            flip = false;
-        }
+        FliparJogador();
 
-
-        Vector3 movimentoFinal = velocidadePlanarAtual + Vector3.up * velocidadeVertical;
+        Vector3 movimentoFinal = velocidadePlanarAtual + Vector3.up * velocidadeVertical + VelocidadePlataforma;
         controller.Move(movimentoFinal * Time.deltaTime); // Move o personagem, detectando colisões
 
-        anim.SetBool("NoChao", noChao);
-        anim.SetFloat("VelH", Mathf.Abs(dirMovimento.x));
-
-        // ATAQUE DO JOGADOR
-        // DETECTA O CLIQUE DO MOUSE de forma segura
-        if (inputAtacar != null && inputAtacar.WasPressedThisFrame())
-        {
-            //adicionei a condição para verificar se o ataque pode ser realizado
-            if (Time.time >= proximoAtaqueDisponivel)
-            {
-                anim.SetTrigger("Atacar");
-                proximoAtaqueDisponivel = Time.time + tempoEntreAtaques;
-            }
-        }        
+        SetParamAnimação();        
+        AtaqueJogador();
     }
 
     private void FixedUpdate()
@@ -179,7 +151,6 @@ public class MovimentoJogador : MonoBehaviour
             PararEmpurrão();
         }
     }
-
 
 
     private void ComeçarEmpurrão(Rigidbody rb)
@@ -211,6 +182,52 @@ public class MovimentoJogador : MonoBehaviour
     {
         EmpurrandoAtualmente = null;
         DirEmpurrão = Vector3.zero;
+    }
+
+    
+    private void EnquantoMorto()
+    {
+        VidaPersonagem vida = GetComponent<VidaPersonagem>();
+        if (vida != null && vida.EstaMorto)
+        {
+            if (anim != null)
+                anim.SetFloat("VelH", 0f);
+            return;
+        }
+    }
+
+    private void FliparJogador()
+    {
+        if (dirMovimento.x < 0 && !flip)
+        {
+            transformModel.Rotate(Vector3.up * 180);
+            flip = true;
+        }
+        else if (dirMovimento.x > 0 && flip)
+        {
+            transformModel.Rotate(Vector3.up * 180);
+            flip = false;
+        }
+    }
+
+    private void SetParamAnimação()
+    {
+        anim.SetBool("NoChao", noChao);
+        anim.SetFloat("VelH", Mathf.Abs(dirMovimento.x));
+    }
+
+    private void AtaqueJogador()
+    {
+        // DETECTA O CLIQUE DO MOUSE de forma segura
+        if (inputAtacar != null && inputAtacar.WasPressedThisFrame())
+        {
+            //adicionei a condição para verificar se o ataque pode ser realizado
+            if (Time.time >= proximoAtaqueDisponivel)
+            {
+                anim.SetTrigger("Atacar");
+                proximoAtaqueDisponivel = Time.time + tempoEntreAtaques;
+            }
+        }
     }
 
 }
