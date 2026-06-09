@@ -662,7 +662,7 @@ MonoBehaviour:
   tempoEntreAtaques: 0.7
   chaoLayer:
     serializedVersion: 2
-    m_Bits: 51
+    m_Bits: 19
   tagEmpurravel: 
   "for\xE7aEmpurr\xE3o": 10.5
 --- !u!114 &5631635143988586581
