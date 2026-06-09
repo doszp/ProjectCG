@@ -1,13 +1,9 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class InventarioJogador : MonoBehaviour
 {
-    //guarda se o jogador conseguiu a chave do Boss
-    public bool temChaveProximaFase = false;
+    List<ItemFichaBase> inventario;
 
-    public void GanharChaveFase()
-    {
-        temChaveProximaFase = true;
-        Debug.Log("Jogador pegou a chave da Segunda Fase! Uhul ;)");
-    }
+    
 }
