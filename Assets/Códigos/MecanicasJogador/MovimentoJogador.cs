@@ -82,6 +82,10 @@ public class MovimentoJogador : MonoBehaviour
         Vector3 caixaPe = new(controller.bounds.extents.x, 0.001f, controller.bounds.extents.z);
         noChao = Physics.BoxCast(controller.bounds.center, caixaPe, Vector3.down, out RaycastHit hitInfo, Quaternion.identity, controller.bounds.extents.y + 0.1f, chaoLayer);
 
+        // Impede que o ground check considere triggers como chão válido
+        if (noChao && hitInfo.collider.isTrigger)
+            noChao = false;
+
         // Verifica se o jogador está em cima de uma plataforma móvel; Se sim,
         // adiciona a velocidade da plataforma móvel à velocidade do jogador, para que ele se mova junto com a plataforma.
         if (noChao && hitInfo.collider.transform.TryGetComponent(out PlataformaMovelColisor plataforma))

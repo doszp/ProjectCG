@@ -123,7 +123,7 @@ GameObject:
   - component: {fileID: 6322456905553675084}
   - component: {fileID: 6021287428080726956}
   - component: {fileID: 4128612402232330013}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: "Empurr\xE1vel"
   m_TagString: Caixa
   m_Icon: {fileID: 0}
@@ -165,7 +165,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.5, y: 1, z: 1.01}
+  m_Size: {x: 1.5, y: 0.8, z: 1.01}
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!54 &4128612402232330013
 Rigidbody:
