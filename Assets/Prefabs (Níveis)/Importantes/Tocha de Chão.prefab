@@ -447,7 +447,7 @@ MonoBehaviour:
   luzFogueira: {fileID: 8280141279760142752}
   IntensidadeLuzParaMecanica: 0
   checkpointRelacionado: {fileID: 7541179523826675234}
-  interagivelLabelOffset: {x: 0, y: 1.5, z: 0}
+  interagivelLabelOffset: {x: 0, y: 2, z: 0}
 --- !u!114 &7541179523826675234
 MonoBehaviour:
   m_ObjectHideFlags: 0

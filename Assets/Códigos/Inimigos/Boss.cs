@@ -2,7 +2,7 @@ using System.Runtime.InteropServices.WindowsRuntime;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class Boss : MonoBehaviour
+public class Boss : MonoBehaviour, ITomoDano
 {
     [SerializeField] Transform player;
 
@@ -117,6 +117,21 @@ public class Boss : MonoBehaviour
      
 
     }
+
+
+    public float AplicarImpacto(float quantiaDeDano)
+    {
+        receberDano(quantiaDeDano);
+        return quantiaDeDano;
+    }
+
+    public float AplicarDano(float quantiaDeDano)
+    {
+        receberDano(quantiaDeDano);
+        return quantiaDeDano;
+    }
+
+
     //a alavanca/portão chamar para liberar o Boss, adicionei ;)
     public void ActivarBoss()
     {

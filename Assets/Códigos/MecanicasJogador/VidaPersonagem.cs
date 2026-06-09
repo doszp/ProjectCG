@@ -1,7 +1,7 @@
 using UnityEngine;
 using System.Collections;
 
-public class VidaPersonagem : MonoBehaviour
+public class VidaPersonagem : MonoBehaviour, ITomoDano
 {
     public float vidaMaxima = 100f;
     private float vidaAtual;
@@ -43,6 +43,18 @@ public class VidaPersonagem : MonoBehaviour
         {
             ReceberDano(obstaculo.quantidadeDano);
         }
+    }
+
+    public float AplicarImpacto(float quantiaDeDano)
+    {
+        ReceberDano(quantiaDeDano);
+        return quantiaDeDano;
+    }
+
+    public float AplicarDano(float quantiaDeDano)
+    {
+        ReceberDano(quantiaDeDano);
+        return quantiaDeDano;
     }
 
     public void ReceberDano(float quantidadeDano)
@@ -118,4 +130,5 @@ public class VidaPersonagem : MonoBehaviour
 
         estaMorto = false;
     }
+    
 }
