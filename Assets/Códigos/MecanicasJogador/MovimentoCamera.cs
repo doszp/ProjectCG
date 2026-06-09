@@ -29,7 +29,7 @@ public class MovimentoCamera : MonoBehaviour
 
         if (distanciaJogadorCamera > distanciaMaxCamera)
         {
-            Vector3 proxPos = Vector3.MoveTowards(posCameraAtual, posJogador, movimentaçãoJogador.velocidadeAtual * Time.deltaTime);
+            Vector3 proxPos = Vector3.MoveTowards(posCameraAtual, posJogador, movimentaçãoJogador.RapidezAtual * Time.deltaTime);
             Vector3 posCamMov = new(proxPos.x, proxPos.y, 0);
             posCameraAtual = posCamMov; // Mantém a coordenada z da câmera inalterada
         }

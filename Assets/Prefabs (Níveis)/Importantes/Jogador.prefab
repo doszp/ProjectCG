@@ -663,6 +663,8 @@ MonoBehaviour:
   chaoLayer:
     serializedVersion: 2
     m_Bits: 51
+  tagEmpurravel: 
+  "for\xE7aEmpurr\xE3o": 10.5
 --- !u!114 &5631635143988586581
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -703,7 +705,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1ab7abdd14d22d648b7aa2b47634a9a7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InventarioJogador
-  temChaveProximaFase: 0
 --- !u!1 &6945723132487588846
 GameObject:
   m_ObjectHideFlags: 0

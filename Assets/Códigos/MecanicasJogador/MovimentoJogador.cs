@@ -32,14 +32,21 @@ public class MovimentoJogador : MonoBehaviour
     Vector3 velocidadePlanarSuavização = Vector3.zero; // usado para suavizar a velocidade planar; Não usar ela diretamente, usar a velocidadePlanarAtual
 
 
-    public float velocidadeAtual => (velocidadePlanarAtual + Vector3.up * velocidadeVertical).magnitude; // Propriedade para acessar a velocidade atual total do jogador, útil para animações e outras lógicas de jogo.
-    public float velocidadeAtualPlanar => velocidadePlanarAtual.magnitude; // Propriedade para acessar a velocidade atual planar do jogador, útil para animações e outras lógicas de jogo.
+    public float RapidezAtual => (velocidadePlanarAtual + Vector3.up * velocidadeVertical).magnitude; // Propriedade para acessar a velocidade atual total do jogador, útil para animações e outras lógicas de jogo.
+    public float RapidezAtualPlanar => velocidadePlanarAtual.magnitude; // Propriedade para acessar a velocidade atual planar do jogador, útil para animações e outras lógicas de jogo.
+    public Vector3 VelocidadeAtual => velocidadePlanarAtual + Vector3.up * velocidadeVertical;
+    public Vector3 VelocidadeAtualPlanar => velocidadePlanarAtual;
 
 
     bool flip = false;
     bool noChao = false;
     bool jaPulou = false;
 
+
+    [SerializeField] string tagEmpurravel;
+    [SerializeField] float forçaEmpurrão = 2f;
+    Rigidbody EmpurrandoAtualmente; // Variável para armazenar o Rigidbody do objeto que o jogador está empurrando atualmente; Se null o jogador não está empurrando nada.
+    Vector3 DirEmpurrão; // Em qual direção que o jogador está empurrando o objeto empurrável
 
     void Start()
     {
@@ -57,8 +64,7 @@ public class MovimentoJogador : MonoBehaviour
 
     void Update()
     {
-
-        // SEGURANÇA MÁXIMA: Se o controller estiver desligado ou não existir, para o código na hora
+        // Se o controller estiver desligado ou não existir, para o código na hora
         // Isso evita que o BoxCast tente ler os 'bounds' vazios e trave o Unity!
 
         if (controller == null || !controller.enabled)
@@ -67,8 +73,6 @@ public class MovimentoJogador : MonoBehaviour
                 anim.SetFloat("VelH", 0f);
             return;
         }
-
-
 
         // VERIFICA SE ESTÁ MORTO pelo script de vida
         VidaPersonagem vida = GetComponent<VidaPersonagem>();
@@ -142,6 +146,7 @@ public class MovimentoJogador : MonoBehaviour
         anim.SetBool("NoChao", noChao);
         anim.SetFloat("VelH", Mathf.Abs(dirMovimento.x));
 
+        // ATAQUE DO JOGADOR
         // DETECTA O CLIQUE DO MOUSE de forma segura
         if (inputAtacar != null && inputAtacar.WasPressedThisFrame())
         {
@@ -151,7 +156,61 @@ public class MovimentoJogador : MonoBehaviour
                 anim.SetTrigger("Atacar");
                 proximoAtaqueDisponivel = Time.time + tempoEntreAtaques;
             }
+        }        
+    }
+
+    private void FixedUpdate()
+    {
+        ExecutarEmpurrão();
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.transform.CompareTag("Caixa"))
+        {            
+            ComeçarEmpurrão(other.attachedRigidbody);
+        }
+    }
+
+    private void OnTriggerExit(Collider other)
+    {        
+        if (other.transform.CompareTag("Caixa") && other.attachedRigidbody == EmpurrandoAtualmente)
+        {            
+            PararEmpurrão();
+        }
+    }
+
+
+
+    private void ComeçarEmpurrão(Rigidbody rb)
+    {
+        EmpurrandoAtualmente = rb;
+        DirEmpurrão = VelocidadeAtualPlanar.normalized;
+    }
+
+    // Executa o empurrão no Rigidbody Selecionado;    
+    private void ExecutarEmpurrão()
+    {
+        if (EmpurrandoAtualmente == null)
+            return;
+
+        // Começou empurrando para uma direção, agora está movendo para a outra. Parar de empurrar
+        if (DirEmpurrão != VelocidadeAtualPlanar.normalized)
+        {
+            PararEmpurrão();
+            return;
         }
 
+        if (RapidezAtualPlanar > 0)
+        {
+            EmpurrandoAtualmente.AddForce(VelocidadeAtualPlanar.normalized * forçaEmpurrão, ForceMode.Acceleration);
+        }
     }
+
+    private void PararEmpurrão()
+    {
+        EmpurrandoAtualmente = null;
+        DirEmpurrão = Vector3.zero;
+    }
+
 }
