@@ -234,7 +234,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EspadaDano
   danoDaEspada: 200
-  animadorJogador: {fileID: 0}
+  animadorJogador: {fileID: 4336665757905367919}
 --- !u!65 &2301616253608994333
 BoxCollider:
   m_ObjectHideFlags: 0
