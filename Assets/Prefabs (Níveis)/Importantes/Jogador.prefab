@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 6915226522400483904}
   - component: {fileID: 4597260301971091968}
   - component: {fileID: 5144324621022422330}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: FireTorchFBX
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -103,7 +103,7 @@ GameObject:
   - component: {fileID: 4264289062383343382}
   - component: {fileID: 9152782165953050165}
   - component: {fileID: 4157825535699728780}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: polySurface16
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -194,7 +194,7 @@ GameObject:
   - component: {fileID: 305465313409074534}
   - component: {fileID: 2301616253608994333}
   - component: {fileID: 2929952400295141609}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Sword
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -295,7 +295,7 @@ GameObject:
   - component: {fileID: 757770600364326793}
   - component: {fileID: 2795025811513687140}
   - component: {fileID: 1323893303914402631}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: pCube1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -385,7 +385,7 @@ GameObject:
   - component: {fileID: 3887718873723136254}
   - component: {fileID: 4946253666326135250}
   - component: {fileID: 7247415381490464528}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: polySurface14
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -475,7 +475,7 @@ GameObject:
   - component: {fileID: 1689935225773225503}
   - component: {fileID: 9200499520126332766}
   - component: {fileID: 4389681557278576786}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: polySurface18
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -662,7 +662,9 @@ MonoBehaviour:
   tempoEntreAtaques: 0.7
   chaoLayer:
     serializedVersion: 2
-    m_Bits: 51
+    m_Bits: 1
+  tagEmpurravel: 
+  "for\xE7aEmpurr\xE3o": 10.5
 --- !u!114 &5631635143988586581
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -703,7 +705,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1ab7abdd14d22d648b7aa2b47634a9a7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InventarioJogador
-  temChaveProximaFase: 0
 --- !u!1 &6945723132487588846
 GameObject:
   m_ObjectHideFlags: 0
@@ -713,7 +714,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8282078813673696451}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: polySurface11
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -747,7 +748,7 @@ GameObject:
   - component: {fileID: 196618381188785687}
   - component: {fileID: 723414563765147412}
   - component: {fileID: 6109064320616150128}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: pPlane1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -837,7 +838,7 @@ GameObject:
   - component: {fileID: 6621934402945685426}
   - component: {fileID: 5590588447594484492}
   - component: {fileID: 6730365329613761026}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Luz do Fogo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -964,7 +965,7 @@ GameObject:
   - component: {fileID: 8279468373116466597}
   - component: {fileID: 6078120247068225861}
   - component: {fileID: 1303894537829634007}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: polySurface13
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1054,7 +1055,7 @@ GameObject:
   - component: {fileID: 8764307698610071435}
   - component: {fileID: 809713648572401860}
   - component: {fileID: 701135422994228208}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: polySurface17
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1142,7 +1143,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4395316673252933065}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: polySurface5
   m_TagString: Untagged
   m_Icon: {fileID: 0}

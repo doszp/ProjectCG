@@ -12,5 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 41616598e0a44c04494cde94b8c36491, type: 3}
   m_Name: ChaveFicha
   m_EditorClassIdentifier: Assembly-CSharp::ChaveFicha
-  nomeDoItem: 
-  descricao: 
+  nomeDoItem: Chave do Slime
+  descricao: "Chave para passar de fase ap\xF3s derrotar o boss da primeira fase."
+  icone: {fileID: 0}
+  id: 639165537553494859

@@ -138,8 +138,6 @@ GameObject:
   - component: {fileID: 610938116441784745}
   - component: {fileID: 2303716052102070741}
   - component: {fileID: 8011611398525271387}
-  - component: {fileID: 4880198902775375040}
-  - component: {fileID: 3002751952070304246}
   m_Layer: 0
   m_Name: Modelo
   m_TagString: Untagged
@@ -221,48 +219,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &4880198902775375040
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2511851361943867577}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 0
-  serializedVersion: 3
-  m_Size: {x: 0.75, y: 0.9195709, z: 0.75}
-  m_Center: {x: -0.00049835443, y: 0.6593547, z: 0.0047269464}
---- !u!65 &3002751952070304246
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2511851361943867577}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 0
-  serializedVersion: 3
-  m_Size: {x: 1.1489167, y: 0.32748982, z: 1.1549478}
-  m_Center: {x: -0.00049835443, y: 0.16374491, z: 0.0047269464}
 --- !u!1 &4030576730363004279
 GameObject:
   m_ObjectHideFlags: 0
@@ -274,7 +230,6 @@ GameObject:
   - component: {fileID: 1960462420465252846}
   - component: {fileID: 8905724392024033950}
   - component: {fileID: 6532134795095332175}
-  - component: {fileID: 476958180313472903}
   m_Layer: 0
   m_Name: NGF_Light_Fireholder_01
   m_TagString: Untagged
@@ -354,28 +309,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &476958180313472903
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4030576730363004279}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -868348729621263072, guid: 30f503ed739e72345aff6c40f62d54b1, type: 3}
 --- !u!1 &6849194461515221086
 GameObject:
   m_ObjectHideFlags: 0
@@ -386,9 +319,10 @@ GameObject:
   m_Component:
   - component: {fileID: 4524139536287618031}
   - component: {fileID: 23118883327879212}
+  - component: {fileID: 8894003068159228800}
   - component: {fileID: 408367618549927262}
   - component: {fileID: 7541179523826675234}
-  m_Layer: 2
+  m_Layer: 6
   m_Name: "Tocha de Ch\xE3o"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -432,6 +366,27 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.1489167, y: 2.23, z: 5.30399}
   m_Center: {x: -0.00049835443, y: 1, z: -0.7022679}
+--- !u!135 &8894003068159228800
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6849194461515221086}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.00001
+  m_Center: {x: 0, y: 1.6, z: 0}
 --- !u!114 &408367618549927262
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -445,8 +400,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Fogueira
   luzFogueira: {fileID: 8280141279760142752}
-  IntensidadeLuzParaMecanica: 0
+  luzFogueiraLight: {fileID: 7877867649996678439}
+  IntensidadeIluminacaoFinal: 70
+  IntensidadeLuzParaMecanica: 10
   checkpointRelacionado: {fileID: 7541179523826675234}
+  "colliderIlumina\xE7\xE3o": {fileID: 8894003068159228800}
+  RaioIluminacao: 10
+  TempoParaAcender: 1.6
+  CorInicial: {r: 1, g: 0.98665, b: 0.199, a: 1}
+  CorFinal: {r: 0.99215686, g: 0.64705884, b: 0.09803922, a: 1}
   interagivelLabelOffset: {x: 0, y: 2, z: 0}
 --- !u!114 &7541179523826675234
 MonoBehaviour:

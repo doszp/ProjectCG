@@ -53,14 +53,14 @@ public class InteracaoJogador : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        other.transform.TryGetComponent<IInteragivel>(out IInteragivel interagivel);
+        other.transform.TryGetComponent<IInteragivel>(out IInteragivel interagivel);        
 
         if (interagivel != null && interagivel.Interagivel == true)
         {
             AreaDeInteraçãoAtual = other;
             InteragivelAtual = interagivel;
             SetarInteraçãoUI();            
-        }
+        }        
     }
 
     private void OnTriggerExit(Collider other)
