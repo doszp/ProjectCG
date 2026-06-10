@@ -12,15 +12,30 @@ public class DesapareceComLuz : MonoBehaviour
     [SerializeField] private bool DesaparecimentoComFogueira; // Se esse objeto só deve desaparecer com a luz de uma fogueira
 
     public void Update()
-    {
-        
+    {        
         if (AcionarComFogueiraEspecifica != null && AcionarComFogueiraEspecifica.Acesa)
         {
-            TransformAlvo.gameObject.SetActive(false);
+            Desaparecer();
+        }     
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        Debug.Log($"Entrei em um trigger: {other.name}");
+        if (other.TryGetComponent(out IFonteDeLuz fonteDeLuz))
+        {
+            Debug.Log($"Entrei em uma fonte de luz: {other.name}");
+            if (IntensidadeLuzParaDesaparecer <= fonteDeLuz.IntensidadeLuzMecanica && (!DesaparecimentoComFogueira || (DesaparecimentoComFogueira && fonteDeLuz.DeFogueira)))
+            {
+                Desaparecer();
+            }
         }
+    }
 
-        // TODO: Implementar para desaparecer com colisores de luz, não só com fogueiras
-
+    private void Desaparecer()
+    {
+        // TODO: Colocar uma animação no desaparecimento, ou algo do tipo
+        TransformAlvo.gameObject.SetActive(false);
     }
 
 }

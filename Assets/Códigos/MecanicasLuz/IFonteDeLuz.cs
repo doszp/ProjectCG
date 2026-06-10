@@ -2,7 +2,9 @@ using UnityEngine;
 
 public interface IFonteDeLuz
 {
-    public float IntensidadeLuz { get; }    
+    public float IntensidadeLuzMecanica { get; }    
     public Transform TransformDaFonte { get; }
     public Fogueira? FogueiraRelacionada { get; }    
+
+    public bool DeFogueira => FogueiraRelacionada != null;
 }
