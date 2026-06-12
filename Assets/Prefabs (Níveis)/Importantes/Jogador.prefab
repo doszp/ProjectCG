@@ -656,8 +656,10 @@ MonoBehaviour:
   transformModel: {fileID: 305860633186716804}
   anim: {fileID: 4336665757905367919}
   rapidez: 8
-  gravidade: 10
-  "for\xE7aPulo": 9
+  multiplicadorRapidezCorrida: 1.35
+  gravidade: 15
+  multiplicadorGravidadePuloVariavel: 3.5
+  "for\xE7aPulo": 8
   accelMovimento: 0.15
   tempoEntreAtaques: 0.7
   chaoLayer:
@@ -705,6 +707,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1ab7abdd14d22d648b7aa2b47634a9a7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InventarioJogador
+  inventario: []
 --- !u!1 &6945723132487588846
 GameObject:
   m_ObjectHideFlags: 0

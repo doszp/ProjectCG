@@ -11,14 +11,17 @@ public class MovimentoJogador : MonoBehaviour
     InputAction inputPular;
     InputAction inputCair;
     InputAction inputAtacar; // VARIÁVEL ADICIONADA PARA O ATAQUE
+    InputAction inputCorrer;    
 
     [SerializeField] float rapidez = 5f;
+    [SerializeField] float multiplicadorRapidezCorrida = 1.35f; // Um fator adicionado quando o jogador está correndo
     [SerializeField] float gravidade = 10f;
+    [SerializeField] float multiplicadorGravidadePuloVariavel = 2.5f; // Um fator adicionado quando o jogador não segura o botão de pulo
     [SerializeField] float forçaPulo = 5f;
 
-    [SerializeField] float accelMovimento = 0.02f;
+    [SerializeField] float accelMovimento = 0.02f; // Fator da "fricção" do SmoothDamp
 
-    //adicionei para que o player espere para poder atacar e nao atrapalhar a animacao
+    // Para que o player espere para poder atacar e nao atrapalhar a animacao
     [SerializeField] float tempoEntreAtaques = 0.7f;
     float proximoAtaqueDisponivel = 0f;
 
@@ -28,14 +31,13 @@ public class MovimentoJogador : MonoBehaviour
     float velocidadeVertical = 0;
     Vector3 velocidadePlanarAtual = Vector3.zero;
     Vector3 velocidadePlanarSuavização = Vector3.zero; // usado para suavizar a velocidade planar; Não usar ela diretamente, usar a velocidadePlanarAtual
+    private float fatorCorrida = 1;
 
-
-    public float RapidezAtual => (velocidadePlanarAtual + Vector3.up * velocidadeVertical).magnitude; // Propriedade para acessar a velocidade atual total do jogador, útil para animações e outras lógicas de jogo.
+    public float RapidezAtual => VelocidadeAtual.magnitude; // Propriedade para acessar a velocidade atual total do jogador, útil para animações e outras lógicas de jogo.
     public float RapidezAtualPlanar => velocidadePlanarAtual.magnitude; // Propriedade para acessar a velocidade atual planar do jogador, útil para animações e outras lógicas de jogo.
-    public Vector3 VelocidadeAtual => velocidadePlanarAtual + Vector3.up * velocidadeVertical;
-    public Vector3 VelocidadeAtualPlanar => velocidadePlanarAtual;
-
-
+    public Vector3 VelocidadeAtual => velocidadePlanarAtual * fatorCorrida + Vector3.up * velocidadeVertical;
+    public Vector3 VelocidadeAtualPlanar => velocidadePlanarAtual * fatorCorrida;
+    
     bool flip = false;
     bool noChao = false;
     bool jaPulou = false;
@@ -52,6 +54,7 @@ public class MovimentoJogador : MonoBehaviour
         inputPular = InputSystem.actions.FindAction("Jump");
         inputCair = InputSystem.actions.FindAction("Fall");
         inputAtacar = InputSystem.actions.FindAction("Attack"); // INICIALIZANDO O BOTÃO DE ATAQUE
+        inputCorrer = InputSystem.actions.FindAction("Sprint");
 
         if (anim == null)
         {
@@ -104,17 +107,20 @@ public class MovimentoJogador : MonoBehaviour
         if (velocidadePlanarAtual.magnitude <= 1e-3f)
             velocidadePlanarAtual = Vector3.zero;
 
+        // PARA DEBUGAR O MOVIMENTO DO JOGADOR: 
+        // Debug.Log($"InputPular (WasPressed): {inputPular.WasPressedThisFrame()}, InputPular (IsPressed): {inputPular.IsPressed()}, Grounded {noChao}, JaPulou {jaPulou}, Velocidade Planar: {VelocidadeAtualPlanar}, VelocidadeVertical {velocidadeVertical}, Gravidade Multiplicada: {jaPulou && !inputPular.IsPressed() && velocidadeVertical >= 0}");
+
         if (noChao)
         {
             // Jogador pode pular denovo e a velocidade vertical é definida para 0.
             if (velocidadeVertical < 0)
             {
-                velocidadeVertical = -2f;
+                velocidadeVertical = 0;
             }
 
             jaPulou = false;
 
-            // Pulo do jogador
+            // Pulo do jogador            
             if (inputPular.WasPressedThisFrame() && !jaPulou)
             {
                 velocidadeVertical += forçaPulo;
@@ -123,12 +129,25 @@ public class MovimentoJogador : MonoBehaviour
         }
         else
         {
-            velocidadeVertical -= gravidade * Time.deltaTime;
+            // Realiza o pulo variável, aumentando a gravidade enquanto o jogador não estiver pressionando o botão de pulo            
+            if (jaPulou && !inputPular.IsPressed() && velocidadeVertical >= 0)
+            {                
+                velocidadeVertical -= gravidade * multiplicadorGravidadePuloVariavel * Time.deltaTime;
+            }
+            else
+            {                
+                velocidadeVertical -= gravidade * Time.deltaTime;
+            }                
         }
+
+        if (inputCorrer.IsPressed())
+            fatorCorrida = multiplicadorRapidezCorrida;
+        else
+            fatorCorrida = 1;
 
         FliparJogador();
 
-        Vector3 movimentoFinal = velocidadePlanarAtual + Vector3.up * velocidadeVertical + VelocidadePlataforma;
+        Vector3 movimentoFinal = velocidadePlanarAtual * fatorCorrida + Vector3.up * velocidadeVertical + VelocidadePlataforma;
         controller.Move(movimentoFinal * Time.deltaTime); // Move o personagem, detectando colisões
 
         SetParamAnimação();        
