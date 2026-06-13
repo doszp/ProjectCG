@@ -9,10 +9,15 @@ public class InteracaoJogador : MonoBehaviour
     IInteragivel InteragivelAtual;
 
     [SerializeField] GameObject InteractUI;
+    [SerializeField] MovimentoJogador controladorJogador;
+
+    public MovimentoJogador ControladorJogador => controladorJogador;
 
     private void Awake()
     {
         InteraçãoInput = InputSystem.actions.FindAction("Interagir");
+
+        controladorJogador = transform.GetComponent<MovimentoJogador>();
 
         FimDeInteração(); // Garante que o UI de interação comece desativado, evitando bugs de aparecer o UI sem ter um Interagível por perto
     }

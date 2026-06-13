@@ -42,13 +42,15 @@ public class MovimentoJogador : MonoBehaviour
     bool noChao = false;
     bool jaPulou = false;
 
+    public bool podeAtacar = true;
+    public bool podeAcenderFogueiras = true;
 
     [SerializeField] string tagEmpurravel;
     [SerializeField] float forçaEmpurrão = 2f;
     Rigidbody EmpurrandoAtualmente; // Variável para armazenar o Rigidbody do objeto que o jogador está empurrando atualmente; Se null o jogador não está empurrando nada.
     Vector3 DirEmpurrão; // Em qual direção que o jogador está empurrando o objeto empurrável
 
-    void Start()
+    void Awake()
     {
         inputMover = InputSystem.actions.FindAction("Move");
         inputPular = InputSystem.actions.FindAction("Jump");
@@ -241,6 +243,9 @@ public class MovimentoJogador : MonoBehaviour
 
     private void AtaqueJogador()
     {
+        if (podeAtacar == false)
+            return;
+
         // DETECTA O CLIQUE DO MOUSE de forma segura
         if (inputAtacar != null && inputAtacar.WasPressedThisFrame())
         {
