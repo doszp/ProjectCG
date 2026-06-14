@@ -110,7 +110,7 @@ public class MovimentoJogador : MonoBehaviour
             velocidadePlanarAtual = Vector3.zero;
 
         // PARA DEBUGAR O MOVIMENTO DO JOGADOR: 
-        // Debug.Log($"InputPular (WasPressed): {inputPular.WasPressedThisFrame()}, InputPular (IsPressed): {inputPular.IsPressed()}, Grounded {noChao}, JaPulou {jaPulou}, Velocidade Planar: {VelocidadeAtualPlanar}, VelocidadeVertical {velocidadeVertical}, Gravidade Multiplicada: {jaPulou && !inputPular.IsPressed() && velocidadeVertical >= 0}");
+        Debug.Log($"InputPular (WasPressed): {inputPular.WasPressedThisFrame()}, InputPular (IsPressed): {inputPular.IsPressed()}, Grounded {noChao}, JaPulou {jaPulou}, Velocidade Planar: {VelocidadeAtualPlanar}, VelocidadeVertical {velocidadeVertical}, Gravidade Multiplicada: {jaPulou && !inputPular.IsPressed() && velocidadeVertical >= 0}");
 
         if (noChao)
         {

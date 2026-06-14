@@ -101,11 +101,11 @@ MonoBehaviour:
   controller: {fileID: 4695349710756490081}
   transformModel: {fileID: 305860633186716804}
   anim: {fileID: 4336665757905367919}
-  rapidez: 8
-  multiplicadorRapidezCorrida: 1.35
+  rapidez: 6
+  multiplicadorRapidezCorrida: 1.2
   gravidade: 15
   multiplicadorGravidadePuloVariavel: 3.5
-  "for\xE7aPulo": 8
+  "for\xE7aPulo": 7.2
   accelMovimento: 0.15
   tempoEntreAtaques: 0.7
   chaoLayer:
