@@ -162,6 +162,9 @@ MonoBehaviour:
   AcionarComFogueiraEspecifica: {fileID: 0}
   IntensidadeLuzParaDesaparecer: 10
   DesaparecimentoComFogueira: 1
+  "UsarAnima\xE7\xE3oDesaparecer": 1
+  TempoParaDesaparecer: 0.75
+  "RendererAnima\xE7\xE3o": {fileID: 1931878452805153065}
 --- !u!54 &6909333663721466349
 Rigidbody:
   m_ObjectHideFlags: 0

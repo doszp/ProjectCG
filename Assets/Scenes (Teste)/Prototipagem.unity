@@ -1777,6 +1777,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1931878452805153065, guid: bf49b543be3345e4caf771a92255c9c0, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 4ce0cc1b5ed781d44a296bec4df08d41, type: 2}
     - target: {fileID: 6076021914608614860, guid: bf49b543be3345e4caf771a92255c9c0, type: 3}
       propertyPath: m_Name
       value: ParedeDesaparecedora
