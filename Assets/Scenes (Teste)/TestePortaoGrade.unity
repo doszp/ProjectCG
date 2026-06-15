@@ -168,7 +168,7 @@ GameObject:
   - component: {fileID: 73864227}
   m_Layer: 0
   m_Name: CameraBoss
-  m_TagString: MainCamera
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -4368,9 +4368,9 @@ MonoBehaviour:
   aoAtivar:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 2095674547}
-        m_TargetAssemblyTypeName: SequenciaIntroBoss, Assembly-CSharp
-        m_MethodName: IniciarCombate
+      - m_Target: {fileID: 2095674549}
+        m_TargetAssemblyTypeName: TransicaoCameraGenerica, Assembly-CSharp
+        m_MethodName: IniciarTransicao
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -4796,7 +4796,7 @@ GameObject:
   - component: {fileID: 1995044194}
   m_Layer: 0
   m_Name: Camera
-  m_TagString: Untagged
+  m_TagString: MainCamera
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -5121,31 +5121,14 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2095674548}
-  - component: {fileID: 2095674547}
+  - component: {fileID: 2095674549}
   m_Layer: 0
-  m_Name: GerenciadorBoss
+  m_Name: GerenciadorCamera
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &2095674547
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2095674546}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d836f05fa93c2f842830cb3d7f3b0399, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SequenciaIntroBoss
-  grade: {fileID: 924175629}
-  scriptDoBoss: {fileID: 1380434121}
-  tempoEsperaBoss: 2
-  cameraGameplay: {fileID: 1995044193}
-  cameraIntroBoss: {fileID: 73864226}
 --- !u!4 &2095674548
 Transform:
   m_ObjectHideFlags: 0
@@ -5161,6 +5144,52 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2095674549
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2095674546}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25b18d8d881056f48852a241aee55da1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TransicaoCameraGenerica
+  cameraAtual: {fileID: 1995044193}
+  cameraNova: {fileID: 73864226}
+  duracaoTransicao: 2
+  retornarParaCameraAtual: 1
+  aoIniciarTransicao:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 924175629}
+        m_TargetAssemblyTypeName: MovimentoGrade, Assembly-CSharp
+        m_MethodName: AtivarGrade
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  aoFinalizarTransicao:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1380434121}
+        m_TargetAssemblyTypeName: Boss, Assembly-CSharp
+        m_MethodName: ActivarBoss
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &2123697746
 GameObject:
   m_ObjectHideFlags: 0
