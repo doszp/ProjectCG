@@ -110,7 +110,9 @@ public class MovimentoJogador : MonoBehaviour
             velocidadePlanarAtual = Vector3.zero;
 
         // PARA DEBUGAR O MOVIMENTO DO JOGADOR: 
-        Debug.Log($"InputPular (WasPressed): {inputPular.WasPressedThisFrame()}, InputPular (IsPressed): {inputPular.IsPressed()}, Grounded {noChao}, JaPulou {jaPulou}, Velocidade Planar: {VelocidadeAtualPlanar}, VelocidadeVertical {velocidadeVertical}, Gravidade Multiplicada: {jaPulou && !inputPular.IsPressed() && velocidadeVertical >= 0}");
+        bool inputPulo = inputPular.IsPressed();
+
+        // Debug.Log($"InputPular (WasPressed): {inputPular.WasPressedThisFrame()}, InputPulo: {inputPulo}, Grounded {noChao}, JaPulou {jaPulou}, Velocidade Planar: {VelocidadeAtualPlanar}, VelocidadeVertical {velocidadeVertical}, Gravidade Multiplicada: {jaPulou && !inputPular.IsPressed() && velocidadeVertical >= 0}");
 
         if (noChao)
         {
@@ -132,7 +134,7 @@ public class MovimentoJogador : MonoBehaviour
         else
         {
             // Realiza o pulo variável, aumentando a gravidade enquanto o jogador não estiver pressionando o botão de pulo            
-            if (jaPulou && !inputPular.IsPressed() && velocidadeVertical >= 0)
+            if (!inputPulo && velocidadeVertical >= 0)
             {                
                 velocidadeVertical -= gravidade * multiplicadorGravidadePuloVariavel * Time.deltaTime;
             }
