@@ -1,0 +1,23 @@
+using UnityEngine;
+
+public class GameManager : MonoBehaviour
+{
+    Checkpoint checkpointAtual;
+    public Checkpoint CheckpointAtual => checkpointAtual;
+
+
+    public void SetCheckpoint(Checkpoint c)
+    {
+        checkpointAtual = c;
+    }
+
+    public static void SetGameManager(ref GameManager instancia)
+    {
+        if (instancia == null)
+        {
+            Debug.LogError("ERRO CRÍTICO: Esse checkpoint não tem a referência do GameManager. Tentando encontrar um para continuar...");
+            instancia = FindAnyObjectByType<GameManager>();
+        }
+    }
+
+}

@@ -6,7 +6,7 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/Bloco Jogavel Inicial.unity
+    path: Assets/Scenes (Teste)/Bloco Jogavel Inicial.unity
     guid: 8566124b6d03abd44a6ec0da784955a2
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
