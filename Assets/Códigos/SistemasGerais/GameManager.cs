@@ -5,10 +5,16 @@ public class GameManager : MonoBehaviour
     Checkpoint checkpointAtual;
     public Checkpoint CheckpointAtual => checkpointAtual;
 
+    [SerializeField] private Checkpoint spawnPointInicial;
+
+    public void Start()
+    {
+        checkpointAtual = spawnPointInicial;
+    }
 
     public void SetCheckpoint(Checkpoint c)
     {
-        checkpointAtual = c;
+        checkpointAtual = c;        
     }
 
     public static void SetGameManager(ref GameManager instancia)
