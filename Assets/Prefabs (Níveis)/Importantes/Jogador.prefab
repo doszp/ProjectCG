@@ -76,7 +76,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 0.9056604, g: 0.55732596, b: 0, a: 1}
-  m_Intensity: 9
+  m_Intensity: 30
   m_Range: 15
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -281,6 +281,7 @@ MonoBehaviour:
   vidaMaxima: 100
   barraVidaUI: {fileID: 0}
   gameManager: {fileID: 0}
+  cameraJogador: {fileID: 0}
 --- !u!114 &2798402076250977875
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -304,7 +304,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: c22777d6e868e4f2fb421913386b154e, type: 2}
+  - {fileID: 2100000, guid: 081611a1d668cb34a99f8667755f928d, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -371,9 +371,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BotaoPressao
   parteMovelBotao: {fileID: 1987905407422843160}
   deslocamentoAoPressionar: {x: 0, y: -0.05, z: 0}
-  porta: {fileID: 0}
-  posicaoPortaAberta: {x: -19.48958, y: 15.5, z: 5.5589}
-  velocidadePorta: 2
+  Porta: {fileID: 0}
 --- !u!1 &1987905407422843160
 GameObject:
   m_ObjectHideFlags: 0
@@ -997,7 +995,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: c22777d6e868e4f2fb421913386b154e, type: 2}
+  - {fileID: 2100000, guid: 1cfbcb40d141a9c4f903a49f4951648e, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

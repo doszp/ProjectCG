@@ -9,6 +9,7 @@ public class VidaPersonagem : MonoBehaviour, ITomoDano
     public ControladorBarraDeVida barraVidaUI;
 
     [SerializeField] private GameManager gameManager;
+    [SerializeField] MovimentoCamera cameraJogador;
 
     private Animator anim;
     private CharacterController controller;
@@ -104,6 +105,7 @@ public class VidaPersonagem : MonoBehaviour, ITomoDano
                 controller.enabled = false;
 
             transform.position = gameManager.CheckpointAtual.SpawnPointPos;
+            cameraJogador.AplicarPosiçãoCamera();
 
             // Reseta para a animação de pé parado
             if (anim != null)

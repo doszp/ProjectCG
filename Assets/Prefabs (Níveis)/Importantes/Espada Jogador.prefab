@@ -747,9 +747,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9c7800fcbd74e914b93d5abf795e57ae, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EspadaDano
-  danoDaEspada: 200
+  danoDaEspada: 20
   animadorJogador: {fileID: 0}
   transformJogador: {fileID: 0}
+  controladorJogador: {fileID: 0}
 --- !u!65 &5219093774217611318
 BoxCollider:
   m_ObjectHideFlags: 0
