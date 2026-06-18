@@ -6,7 +6,7 @@ public class ObterTocha : MonoBehaviour, IInteragivel
     [SerializeField] ControladorJogadorNivel1 ControladorJogadorNivel1;
     public bool tochaObtida = false;
 
-    public bool Interagivel => !tochaObtida;    
+    public bool Interagivel(InteracaoJogador acionador) => !tochaObtida;    
     public Vector3 InteragivelLabelOffset => labelOffset;
 
     Transform IInteragivel.TransformInteragivel => transform;

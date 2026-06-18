@@ -60,7 +60,7 @@ public class InteracaoJogador : MonoBehaviour
     {
         other.transform.TryGetComponent<IInteragivel>(out IInteragivel interagivel);        
 
-        if (interagivel != null && interagivel.Interagivel == true)
+        if (interagivel != null && interagivel.Interagivel(this) == true)
         {
             AreaDeInteraçãoAtual = other;
             InteragivelAtual = interagivel;

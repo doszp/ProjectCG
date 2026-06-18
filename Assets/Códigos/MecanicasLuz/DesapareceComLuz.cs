@@ -25,11 +25,9 @@ public class DesapareceComLuz : MonoBehaviour
     }
 
     private void OnTriggerEnter(Collider other)
-    {
-        Debug.Log($"Entrei em um trigger: {other.name}");
+    {        
         if (other.TryGetComponent(out IFonteDeLuz fonteDeLuz))
-        {
-            Debug.Log($"Entrei em uma fonte de luz: {other.name}");
+        {            
             if (IntensidadeLuzParaDesaparecer <= fonteDeLuz.IntensidadeLuzMecanica && (!DesaparecimentoComFogueira || (DesaparecimentoComFogueira && fonteDeLuz.DeFogueira)))
             {
                 Desaparecer();

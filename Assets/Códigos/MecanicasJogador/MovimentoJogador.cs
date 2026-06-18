@@ -154,6 +154,9 @@ public class MovimentoJogador : MonoBehaviour
         Vector3 movimentoFinal = velocidadePlanarAtual * fatorCorrida + Vector3.up * velocidadeVertical + VelocidadePlataforma;
         controller.Move(movimentoFinal * Time.deltaTime); // Move o personagem, detectando colisões
 
+        Vector3 curPos = controller.transform.position;
+        controller.transform.position = new(curPos.x, curPos.y, 0); // Garante que o jogador fique sempre em Z = 0 
+
         SetParamAnimação();        
         AtaqueJogador();
     }
@@ -200,8 +203,8 @@ public class MovimentoJogador : MonoBehaviour
         }
 
         if (RapidezAtualPlanar > 0)
-        {
-            EmpurrandoAtualmente.AddForce(VelocidadeAtualPlanar.normalized * forçaEmpurrão, ForceMode.Acceleration);
+        {            
+            EmpurrandoAtualmente.AddForce(VelocidadeAtualPlanar.normalized * forçaEmpurrão, ForceMode.Force);
         }
     }
 

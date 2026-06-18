@@ -17,13 +17,14 @@ public class Alavanca : MonoBehaviour, IInteragivel
     Quaternion rotFinal;
     public Vector3 InteragivelLabelOffset => interagivelLabelOffset;
 
-    public bool Interagivel => !ativada;
+    public bool Interagivel(InteracaoJogador acionador) => !ativada;
 
     Transform IInteragivel.TransformInteragivel => this.transform;
 
     public Transform TransformDaFonte => transform;
 
-    void Start() {
+    void Start() 
+    {
         rotInicial = parteQueGira.localRotation;
         rotFinal = rotInicial * Quaternion.Euler(0, 0, angulo);
     }

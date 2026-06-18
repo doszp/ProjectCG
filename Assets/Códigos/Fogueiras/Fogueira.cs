@@ -15,8 +15,7 @@ public class Fogueira : MonoBehaviour, IInteragivel, IFonteDeLuz
     [SerializeField] private Color CorFinal;
 
     [SerializeField] private Vector3 interagivelLabelOffset;
-    public Vector3 InteragivelLabelOffset => interagivelLabelOffset;
-    public bool Interagivel => !acesa; // A fogueira só é interagível se não estiver acesa    
+    public Vector3 InteragivelLabelOffset => interagivelLabelOffset;       
 
     Transform IInteragivel.TransformInteragivel => this.transform;
 
@@ -60,13 +59,20 @@ public class Fogueira : MonoBehaviour, IInteragivel, IFonteDeLuz
         luzFogueiraLight.intensity = intensidadeLuz;
     }
 
+
     public void Interagir(InteracaoJogador acionador)
     {
+        if (acesa)
+            return;
+
         AtivarFogueira(); // Ativa a fogueira, ligando a luz e o colisor de iluminação
         checkpointRelacionado.SetAsCheckpoint(); // Define essa fogueira como o checkpoint atual do jogador
 
         acionador.FimDeInteração();
     }
+
+    public bool Interagivel(InteracaoJogador acionador) => !acesa && acionador.ControladorJogador.podeAcenderFogueiras;
+
 
     private void AtivarFogueira()
     {
