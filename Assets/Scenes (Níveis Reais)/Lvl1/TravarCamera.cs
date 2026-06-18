@@ -31,6 +31,7 @@ public class TravarCamera : MonoBehaviour
         {
             camTravada = false;
             movimentoCamera.seguindo = true;
+            movimentoCamera.AplicarPosiçãoCamera();
         }            
     }
 

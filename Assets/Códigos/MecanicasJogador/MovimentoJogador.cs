@@ -35,8 +35,8 @@ public class MovimentoJogador : MonoBehaviour
 
     public float RapidezAtual => VelocidadeAtual.magnitude; // Propriedade para acessar a velocidade atual total do jogador, útil para animações e outras lógicas de jogo.
     public float RapidezAtualPlanar => velocidadePlanarAtual.magnitude; // Propriedade para acessar a velocidade atual planar do jogador, útil para animações e outras lógicas de jogo.
-    public Vector3 VelocidadeAtual => velocidadePlanarAtual * fatorCorrida + Vector3.up * velocidadeVertical;
-    public Vector3 VelocidadeAtualPlanar => velocidadePlanarAtual * fatorCorrida;
+    public Vector3 VelocidadeAtual => velocidadePlanarAtual * fatorCorrida + Vector3.up * velocidadeVertical + VelocidadePlataforma;
+    public Vector3 VelocidadeAtualPlanar => velocidadePlanarAtual * fatorCorrida; // NAO CONSIDERA AS PLATAFORMAS
     
     bool flip = false;
     bool noChao = false;
@@ -44,6 +44,8 @@ public class MovimentoJogador : MonoBehaviour
 
     public bool podeAtacar = true;
     public bool podeAcenderFogueiras = true;
+
+    private Vector3 VelocidadePlataforma;
 
     [SerializeField] string tagEmpurravel;
     [SerializeField] float forçaEmpurrão = 2f;
@@ -69,7 +71,7 @@ public class MovimentoJogador : MonoBehaviour
     {
         // Se o controller estiver desligado ou não existir, para o código na hora
         // Isso evita que o BoxCast tente ler os 'bounds' vazios e trave o Unity!
-        Vector3 VelocidadePlataforma = Vector3.zero;
+        VelocidadePlataforma = Vector3.zero;
 
         if (controller == null || !controller.enabled)
         {
