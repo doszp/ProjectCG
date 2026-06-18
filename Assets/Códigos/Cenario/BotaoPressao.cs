@@ -7,7 +7,7 @@ public class BotaoPressao : MonoBehaviour
     public Vector3 deslocamentoAoPressionar = new Vector3(0, -0.05f, 0); // botao "afunda"
 
     [Header("Configurações da Porta")]
-    [SerializeField] ObjetoMovel Porta;
+    [SerializeField] PortaAtivavel Porta;
 
     private Vector3 posicaoOriginalBotao;
     private bool estaAtivado = false;
@@ -25,7 +25,7 @@ public class BotaoPressao : MonoBehaviour
         if (!estaAtivado)
         {
             estaAtivado = true;
-            Porta.Mover();
+            Porta.Ativar();
 
             //efeito visual de clique
             if (parteMovelBotao != null)

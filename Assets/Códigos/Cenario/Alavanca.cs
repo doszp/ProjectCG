@@ -3,7 +3,7 @@ using UnityEngine.InputSystem;
 
 public class Alavanca : MonoBehaviour, IInteragivel
 {
-    [SerializeField] ObjetoMovel plataforma;
+    [SerializeField] PortaAtivavel porta;
 
     [SerializeField] Transform parteQueGira;
     [SerializeField] float angulo = 50f;
@@ -31,7 +31,6 @@ public class Alavanca : MonoBehaviour, IInteragivel
 
     void Update()
     {
-
         if (ativada)
         {
             parteQueGira.localRotation = Quaternion.Lerp(parteQueGira.localRotation, rotFinal, velAnimacao * Time.deltaTime);
@@ -43,7 +42,7 @@ public class Alavanca : MonoBehaviour, IInteragivel
         if (!ativada)
         {
             ativada = true;
-            plataforma.Mover();
+            porta.Ativar();
         }
 
         acionador.FimDeInteração();

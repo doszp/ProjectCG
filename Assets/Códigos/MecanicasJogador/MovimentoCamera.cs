@@ -9,8 +9,10 @@ public class MovimentoCamera : MonoBehaviour
     [SerializeField] float distanciaMaxCamera = 3.5f;    
 
     [SerializeField] Vector3 offsetCamera = Vector3.zero; // A distância "natural" padrão da câmera em relação ao jogador
+    public Vector3 OffsetCamera => offsetCamera;
     
-    Vector3 posCameraAtual = Vector3.zero; 
+    Vector3 posCameraAtual = Vector3.zero;
+    public bool seguindo = true;
 
     void Start()
     {
@@ -23,6 +25,9 @@ public class MovimentoCamera : MonoBehaviour
     void Update()
     {
         // A posição do jogador e da câmera (ignorando a coordenada z fixa)
+        if (seguindo == false)
+            return;
+
         Vector3 posJogador = new(jogador.transform.position.x, jogador.transform.position.y, 0);        
 
         float distanciaJogadorCamera = Vector3.Distance(posCameraAtual, posJogador);
