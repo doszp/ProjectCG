@@ -35,8 +35,8 @@ public class MovimentoJogador : MonoBehaviour
 
     public float RapidezAtual => VelocidadeAtual.magnitude; // Propriedade para acessar a velocidade atual total do jogador, útil para animações e outras lógicas de jogo.
     public float RapidezAtualPlanar => velocidadePlanarAtual.magnitude; // Propriedade para acessar a velocidade atual planar do jogador, útil para animações e outras lógicas de jogo.
-    public Vector3 VelocidadeAtual => velocidadePlanarAtual * fatorCorrida + Vector3.up * velocidadeVertical;
-    public Vector3 VelocidadeAtualPlanar => velocidadePlanarAtual * fatorCorrida;
+    public Vector3 VelocidadeAtual => velocidadePlanarAtual * fatorCorrida + Vector3.up * velocidadeVertical + VelocidadePlataforma;
+    public Vector3 VelocidadeAtualPlanar => velocidadePlanarAtual * fatorCorrida; // NAO CONSIDERA AS PLATAFORMAS
     
     bool flip = false;
     bool noChao = false;
@@ -44,6 +44,8 @@ public class MovimentoJogador : MonoBehaviour
 
     public bool podeAtacar = true;
     public bool podeAcenderFogueiras = true;
+
+    private Vector3 VelocidadePlataforma;
 
     [SerializeField] string tagEmpurravel;
     [SerializeField] float forçaEmpurrão = 2f;
@@ -69,7 +71,7 @@ public class MovimentoJogador : MonoBehaviour
     {
         // Se o controller estiver desligado ou não existir, para o código na hora
         // Isso evita que o BoxCast tente ler os 'bounds' vazios e trave o Unity!
-        Vector3 VelocidadePlataforma = Vector3.zero;
+        VelocidadePlataforma = Vector3.zero;
 
         if (controller == null || !controller.enabled)
         {
@@ -108,11 +110,8 @@ public class MovimentoJogador : MonoBehaviour
         // É necessário pois o SmoothDamp nunca chega exatamente à 0, só se aproxima disso;
         if (velocidadePlanarAtual.magnitude <= 1e-3f)
             velocidadePlanarAtual = Vector3.zero;
-
-        // PARA DEBUGAR O MOVIMENTO DO JOGADOR: 
-        bool inputPulo = inputPular.IsPressed();
-
-        // Debug.Log($"InputPular (WasPressed): {inputPular.WasPressedThisFrame()}, InputPulo: {inputPulo}, Grounded {noChao}, JaPulou {jaPulou}, Velocidade Planar: {VelocidadeAtualPlanar}, VelocidadeVertical {velocidadeVertical}, Gravidade Multiplicada: {jaPulou && !inputPular.IsPressed() && velocidadeVertical >= 0}");
+        
+        bool inputPulo = inputPular.IsPressed();        
 
         if (noChao)
         {
@@ -152,7 +151,16 @@ public class MovimentoJogador : MonoBehaviour
         FliparJogador();
 
         Vector3 movimentoFinal = velocidadePlanarAtual * fatorCorrida + Vector3.up * velocidadeVertical + VelocidadePlataforma;
+
+        if (noChao)
+        {
+            movimentoFinal = Quaternion.FromToRotation(Vector3.up, hitInfo.normal) * movimentoFinal;
+        }
+
         controller.Move(movimentoFinal * Time.deltaTime); // Move o personagem, detectando colisões
+
+        Vector3 curPos = controller.transform.position;
+        controller.transform.position = new(curPos.x, curPos.y, 0); // Garante que o jogador fique sempre em Z = 0 
 
         SetParamAnimação();        
         AtaqueJogador();
@@ -200,8 +208,8 @@ public class MovimentoJogador : MonoBehaviour
         }
 
         if (RapidezAtualPlanar > 0)
-        {
-            EmpurrandoAtualmente.AddForce(VelocidadeAtualPlanar.normalized * forçaEmpurrão, ForceMode.Acceleration);
+        {            
+            EmpurrandoAtualmente.AddForce(VelocidadeAtualPlanar.normalized * forçaEmpurrão, ForceMode.Force);
         }
     }
 

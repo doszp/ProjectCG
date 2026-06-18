@@ -13,6 +13,9 @@ Material:
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
   - _ALPHATEST_ON
+  - _NORMALMAP
+  - _OCCLUSIONMAP
+  - _PARALLAXMAP
   - _SPECULAR_SETUP
   m_InvalidKeywords: []
   m_LightmapFlags: 4
@@ -28,11 +31,11 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _BaseMap:
-        m_Texture: {fileID: 2800000, guid: 16917660cfd695140a1a2eb260c5fd9e, type: 3}
+        m_Texture: {fileID: 2800000, guid: 4d65b456b7419a344b0757bb5bd76131, type: 3}
         m_Scale: {x: 2.57, y: 2.05}
         m_Offset: {x: 0.92, y: 0}
     - _BumpMap:
-        m_Texture: {fileID: 2800000, guid: b4654eb67cee70546a4d3940f8f2c27a, type: 3}
+        m_Texture: {fileID: 2800000, guid: c21846894bcf0b748882f7225fca2ef7, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _DetailAlbedoMap:
@@ -60,11 +63,11 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _OcclusionMap:
-        m_Texture: {fileID: 2800000, guid: 2f9b18573e6ad444db8eef8ef9b03e7d, type: 3}
+        m_Texture: {fileID: 2800000, guid: 1051545108693b741bab6425b1dcd826, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _ParallaxMap:
-        m_Texture: {fileID: 0}
+        m_Texture: {fileID: 2800000, guid: 940f59f4d97c2904ab94d0c8e647b6b9, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _SpecGlossMap:
@@ -95,7 +98,7 @@ Material:
     - _ClearCoatMask: 0
     - _ClearCoatSmoothness: 0
     - _Cull: 2
-    - _Cutoff: 1
+    - _Cutoff: 0.942
     - _DETAIL_MULX2: 0
     - _DetailAlbedoMapScale: 1
     - _DetailNormalMapScale: 1
@@ -108,11 +111,11 @@ Material:
     - _GlossyReflections: 0
     - _METALLICSPECGLOSSMAP: 0
     - _Metallic: 0
-    - _NORMALMAP: 0
-    - _OCCLUSIONMAP: 0
+    - _NORMALMAP: 1
+    - _OCCLUSIONMAP: 1
     - _OcclusionStrength: 1
-    - _PARALLAXMAP: 0
-    - _Parallax: 0.005
+    - _PARALLAXMAP: 1
+    - _Parallax: 0.0201
     - _ProgressoAnim: 0
     - _QueueControl: 0
     - _QueueOffset: 0
@@ -123,14 +126,14 @@ Material:
     - _SrcBlend: 1
     - _SrcBlendAlpha: 1
     - _Surface: 0
-    - _TamanhoUnderlayFogo: 0.02
+    - _TamanhoUnderlayFogo: 0.0243
     - _WorkflowMode: 0
     - _XRMotionVectorsPass: 1
     - _ZTest: 4
     - _ZWrite: 1
     - _ZWriteControl: 0
     m_Colors:
-    - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
+    - _BaseColor: {r: 0.9622642, g: 0.66723037, b: 0.66723037, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}

@@ -15,7 +15,7 @@ public class Bau : MonoBehaviour , IInteragivel
 
     [SerializeField] private Vector3 interagivelLabelOffset;
     public Vector3 InteragivelLabelOffset => interagivelLabelOffset;
-    public bool Interagivel => !aberto;
+    public bool Interagivel(InteracaoJogador acionador) => !aberto;
 
     Quaternion rotInicial; // é oq a unity usa p guardar rotacao
     Quaternion rotFinal;
@@ -50,6 +50,7 @@ public class Bau : MonoBehaviour , IInteragivel
         }
 
         acionador.FimDeInteração();
-    }
+    }    
+
 }
 
