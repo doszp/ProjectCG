@@ -18,6 +18,7 @@ public class MovimentoJogador : MonoBehaviour
     [SerializeField] float gravidade = 10f;
     [SerializeField] float multiplicadorGravidadePuloVariavel = 2.5f; // Um fator adicionado quando o jogador não segura o botão de pulo
     [SerializeField] float forçaPulo = 5f;
+    [SerializeField] float velocidadeGiro = 15f;
 
     [SerializeField] float accelMovimento = 0.02f; // Fator da "fricção" do SmoothDamp
 
@@ -27,6 +28,7 @@ public class MovimentoJogador : MonoBehaviour
 
     [SerializeField] LayerMask chaoLayer; // Layer usada para identificar o tipo de coisas que o jogador pode andar; Evita que o Raycast detecte Colliders Triggers
 
+    float anguloAlvo = 0f;
     Vector2 dirMovimento;
     float velocidadeVertical = 0;
     Vector3 velocidadePlanarAtual = Vector3.zero;
@@ -41,6 +43,7 @@ public class MovimentoJogador : MonoBehaviour
     bool flip = false;
     bool noChao = false;
     bool jaPulou = false;
+    bool empurrando = false;
 
     public bool podeAtacar = true;
     public bool podeAcenderFogueiras = true;
@@ -192,6 +195,7 @@ public class MovimentoJogador : MonoBehaviour
     {
         EmpurrandoAtualmente = rb;
         DirEmpurrão = VelocidadeAtualPlanar.normalized;
+        empurrando = true;
     }
 
     // Executa o empurrão no Rigidbody Selecionado;    
@@ -217,6 +221,7 @@ public class MovimentoJogador : MonoBehaviour
     {
         EmpurrandoAtualmente = null;
         DirEmpurrão = Vector3.zero;
+        empurrando = false;
     }
 
     
@@ -233,22 +238,30 @@ public class MovimentoJogador : MonoBehaviour
 
     private void FliparJogador()
     {
+        Quaternion rotacaoAlvo = Quaternion.Euler(0f, anguloAlvo, 0f);
+
         if (dirMovimento.x < 0 && !flip)
         {
-            transformModel.Rotate(Vector3.up * 180);
+            //transformModel.Rotate(Vector3.up * 180);
+            anguloAlvo = 180f;
             flip = true;
         }
         else if (dirMovimento.x > 0 && flip)
         {
-            transformModel.Rotate(Vector3.up * 180);
+            //transformModel.Rotate(Vector3.up * 180);
+            anguloAlvo = 0f;
             flip = false;
         }
+
+        transform.rotation = Quaternion.Slerp(transform.rotation, rotacaoAlvo, Time.deltaTime * velocidadeGiro);
     }
 
     private void SetParamAnimação()
     {
         anim.SetBool("NoChao", noChao);
         anim.SetFloat("VelH", Mathf.Abs(dirMovimento.x));
+        anim.SetBool("Fogo", podeAcenderFogueiras);
+        anim.SetBool("Empurrar", empurrando);
     }
 
     private void AtaqueJogador()
