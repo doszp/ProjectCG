@@ -108,11 +108,8 @@ public class MovimentoJogador : MonoBehaviour
         // É necessário pois o SmoothDamp nunca chega exatamente à 0, só se aproxima disso;
         if (velocidadePlanarAtual.magnitude <= 1e-3f)
             velocidadePlanarAtual = Vector3.zero;
-
-        // PARA DEBUGAR O MOVIMENTO DO JOGADOR: 
-        bool inputPulo = inputPular.IsPressed();
-
-        // Debug.Log($"InputPular (WasPressed): {inputPular.WasPressedThisFrame()}, InputPulo: {inputPulo}, Grounded {noChao}, JaPulou {jaPulou}, Velocidade Planar: {VelocidadeAtualPlanar}, VelocidadeVertical {velocidadeVertical}, Gravidade Multiplicada: {jaPulou && !inputPular.IsPressed() && velocidadeVertical >= 0}");
+        
+        bool inputPulo = inputPular.IsPressed();        
 
         if (noChao)
         {
@@ -152,6 +149,12 @@ public class MovimentoJogador : MonoBehaviour
         FliparJogador();
 
         Vector3 movimentoFinal = velocidadePlanarAtual * fatorCorrida + Vector3.up * velocidadeVertical + VelocidadePlataforma;
+
+        if (noChao)
+        {
+            movimentoFinal = Quaternion.FromToRotation(Vector3.up, hitInfo.normal) * movimentoFinal;
+        }
+
         controller.Move(movimentoFinal * Time.deltaTime); // Move o personagem, detectando colisões
 
         Vector3 curPos = controller.transform.position;
