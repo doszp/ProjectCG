@@ -25,6 +25,7 @@ public class MovimentoJogador : MonoBehaviour
     // Para que o player espere para poder atacar e nao atrapalhar a animacao
     [SerializeField] float tempoEntreAtaques = 0.7f;
     float proximoAtaqueDisponivel = 0f;
+    public bool Atacando => proximoAtaqueDisponivel <= tempoEntreAtaques;
 
     [SerializeField] LayerMask chaoLayer; // Layer usada para identificar o tipo de coisas que o jogador pode andar; Evita que o Raycast detecte Colliders Triggers
 
@@ -269,14 +270,19 @@ public class MovimentoJogador : MonoBehaviour
         if (podeAtacar == false)
             return;
 
+        if (proximoAtaqueDisponivel <= tempoEntreAtaques)
+        {
+            proximoAtaqueDisponivel += Time.deltaTime;
+        }        
+
         // DETECTA O CLIQUE DO MOUSE de forma segura
         if (inputAtacar != null && inputAtacar.WasPressedThisFrame())
         {
             //adicionei a condição para verificar se o ataque pode ser realizado
-            if (Time.time >= proximoAtaqueDisponivel)
+            if (proximoAtaqueDisponivel >= tempoEntreAtaques)
             {
                 anim.SetTrigger("Atacar");
-                proximoAtaqueDisponivel = Time.time + tempoEntreAtaques;
+                proximoAtaqueDisponivel = 0;
             }
         }
     }

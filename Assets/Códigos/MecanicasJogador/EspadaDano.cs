@@ -6,14 +6,15 @@ public class EspadaDano : MonoBehaviour
     public Animator animadorJogador;
 
     public Transform transformJogador; // Hack absurdo para evitar que a espada dê dano no jogador; TODO: Melhorar isso
+    [SerializeField] private MovimentoJogador controladorJogador;
 
     private void OnTriggerEnter(Collider other)
     {
         if (animadorJogador != null)
         {
-            AnimatorStateInfo estadoAtual = animadorJogador.GetCurrentAnimatorStateInfo(0);
+            AnimatorStateInfo estadoAtual = animadorJogador.GetCurrentAnimatorStateInfo(2);
 
-            if (estadoAtual.IsName("Idle") || estadoAtual.IsName("Running"))
+            if (!controladorJogador.Atacando)
             {
                 return; //a espada sá machuca na animacao de ataque
             }

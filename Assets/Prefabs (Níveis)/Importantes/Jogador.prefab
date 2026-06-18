@@ -594,6 +594,10 @@ PrefabInstance:
       propertyPath: transformJogador
       value: 
       objectReference: {fileID: 3411854037647553169}
+    - target: {fileID: 6025872371966225229, guid: f715eb2565d96204e9240ea559d9978a, type: 3}
+      propertyPath: controladorJogador
+      value: 
+      objectReference: {fileID: 339218908376152420}
     - target: {fileID: 8513574363641025059, guid: f715eb2565d96204e9240ea559d9978a, type: 3}
       propertyPath: m_Name
       value: Espada Jogador
