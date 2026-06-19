@@ -93,7 +93,7 @@ public class MovimentoJogador : MonoBehaviour
         Vector3 caixaPe = new(controller.bounds.extents.x, 0.001f, controller.bounds.extents.z);
         noChao = Physics.BoxCast(controller.bounds.center, caixaPe, Vector3.down, out RaycastHit hitInfo, Quaternion.identity, controller.bounds.extents.y + 0.1f, chaoLayer);
 
-        if (hitInfo.collider == null)
+        if (noChao && hitInfo.collider == null)
         {
             noChao = false;
         }
