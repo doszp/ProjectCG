@@ -7,9 +7,13 @@ public class InteracaoJogador : MonoBehaviour
 
     Collider AreaDeInteraçãoAtual;
     IInteragivel InteragivelAtual;
-
-    [SerializeField] GameObject InteractUI;
+    
+    [SerializeField] MensagemContextual ContextUI;
     [SerializeField] MovimentoJogador controladorJogador;
+
+    [SerializeField] float InteraçãoContextFadeInSpeed = 2.5f;
+    [SerializeField] float InteraçãoContextFadeOutSpeed = 2.5f;
+
 
     public MovimentoJogador ControladorJogador => controladorJogador;
 
@@ -43,16 +47,16 @@ public class InteracaoJogador : MonoBehaviour
     }
 
     // Usado como um feedback visual que o jogador pode interagir com um interágível
-    private void SetarInteraçãoUI()
+    private void SetarInteraçãoUI(string Text)
     {
-        InteractUI.transform.position = InteragivelAtual.InteragivelLabelPosition;
-        InteractUI.SetActive(true);
+        ContextUI.SetSpeeds(InteraçãoContextFadeInSpeed, InteraçãoContextFadeOutSpeed);
+        ContextUI.Show(InteragivelAtual.InteragivelLabelPosition, Text, "F");
     }
 
     // Usado como um feedback visual que o jogador não pode mais interagir com um interágível
     private void RemoverInteraçãoUI()
     {
-        InteractUI.SetActive(false);
+        ContextUI.Hide();
     }
 
 
@@ -61,10 +65,10 @@ public class InteracaoJogador : MonoBehaviour
         other.transform.TryGetComponent<IInteragivel>(out IInteragivel interagivel);        
 
         if (interagivel != null && interagivel.Interagivel(this) == true)
-        {
+        {           
             AreaDeInteraçãoAtual = other;
             InteragivelAtual = interagivel;
-            SetarInteraçãoUI();            
+            SetarInteraçãoUI("Interagir");            
         }        
     }
 

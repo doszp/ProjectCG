@@ -39,7 +39,7 @@ public class MensagemContextual : MonoBehaviour
         {
             StopCoroutine(curCoroutine);
         }
-        StartCoroutine(FadeIn());
+        curCoroutine = StartCoroutine(FadeIn());
     }
 
     public void Show(Vector3 position, string message, string keyText)
@@ -73,7 +73,7 @@ public class MensagemContextual : MonoBehaviour
         {
             StopCoroutine(curCoroutine);
         }
-        StartCoroutine(FadeIn());
+        curCoroutine = StartCoroutine(FadeIn());
     }
 
     public void Hide()
@@ -82,7 +82,7 @@ public class MensagemContextual : MonoBehaviour
         {
             StopCoroutine(curCoroutine);
         }
-        StartCoroutine(FadeOut());
+        curCoroutine = StartCoroutine(FadeOut());
     }
 
     public void SetSpeeds(float FadeIn, float FadeOut)
@@ -101,11 +101,11 @@ public class MensagemContextual : MonoBehaviour
             yield return null;
         }        
 
-        curCoroutine = null;
+        curCoroutine = null;        
     }
 
     IEnumerator FadeOut()
-    {
+    {        
         while (currentAlpha > 0)
         {
             currentAlpha -= Time.deltaTime * fadeOutSpeed;
@@ -116,7 +116,7 @@ public class MensagemContextual : MonoBehaviour
         leftButton.SetActive(false);
         rightButton.SetActive(false);
 
-        curCoroutine = null;
+        curCoroutine = null;        
     }
 
 

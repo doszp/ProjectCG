@@ -37,9 +37,7 @@ public class ZonaContextual : MonoBehaviour
         if (other.gameObject.CompareTag("Player"))
         {
             if (AtivaçãoÚnica && jaAtivado)
-                return;
-
-            jaAtivado = true;
+                return;            
 
             MensagemContextual.ContextualSpecs specs = new();
             specs.useRightButton = usarTeclaDireita;
@@ -57,6 +55,10 @@ public class ZonaContextual : MonoBehaviour
     {
         if (other.gameObject.CompareTag("Player"))
         {
+            if (AtivaçãoÚnica && jaAtivado)
+                return;
+
+            jaAtivado = true;
             contextual.Hide();
         }
     }
