@@ -7,7 +7,7 @@ public class Checkpoint : MonoBehaviour
 
     private void Awake()
     {
-        GameManager.SetGameManager(ref GameManager);
+        GameManager.SetGameManager(ref GameManager, this);
     }
 
     public void SetAsCheckpoint()

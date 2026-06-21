@@ -35,6 +35,9 @@ public class MensagemContextual : MonoBehaviour
         this.message.text = message;
         containerGameObject.transform.position = position;
 
+        leftButton.SetActive(false);
+        rightButton.SetActive(false);
+
         if (curCoroutine != null)
         {
             StopCoroutine(curCoroutine);
@@ -49,6 +52,8 @@ public class MensagemContextual : MonoBehaviour
         specs.useLeftButton = true;
         specs.leftButtonKeyText = keyText;
 
+        specs.useRightButton = false;        
+
         Show(position, message, specs);
     }
 
@@ -59,11 +64,19 @@ public class MensagemContextual : MonoBehaviour
             leftButton.SetActive(true);
             leftButton_KeyText.text = specs.leftButtonKeyText;
         }
+        else
+        {
+            leftButton.SetActive(false);
+        }
 
         if (specs.useRightButton)
         {
             rightButton.SetActive(true);
             rightButton_KeyText.text = specs.rightButtonKeyText;
+        }
+        else
+        {
+            rightButton.SetActive(false);
         }
 
         this.message.text = message;

@@ -5526,6 +5526,8 @@ Transform:
   - {fileID: 3606230740149717934}
   - {fileID: 5536802900700739830}
   - {fileID: 8374835409851929876}
+  - {fileID: 1486367423256916805}
+  - {fileID: 964722582271833130}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5446993240864934340
@@ -10338,6 +10340,68 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4149879644528991681, guid: 6f1749bc7158370428f1b9dfd0329fc3, type: 3}
   m_PrefabInstance: {fileID: 966793382659839659}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &5495800242063684555
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 427334295452621380}
+    m_Modifications:
+    - target: {fileID: 1994836433422894492, guid: ad28cfe99659a81489949f99ce3c3654, type: 3}
+      propertyPath: m_Name
+      value: ZonaDeMensagem (Empurrar)
+      objectReference: {fileID: 0}
+    - target: {fileID: 4694548650799007713, guid: ad28cfe99659a81489949f99ce3c3654, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 75.83763
+      objectReference: {fileID: 0}
+    - target: {fileID: 4694548650799007713, guid: ad28cfe99659a81489949f99ce3c3654, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 4694548650799007713, guid: ad28cfe99659a81489949f99ce3c3654, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 6.56874
+      objectReference: {fileID: 0}
+    - target: {fileID: 4694548650799007713, guid: ad28cfe99659a81489949f99ce3c3654, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4694548650799007713, guid: ad28cfe99659a81489949f99ce3c3654, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4694548650799007713, guid: ad28cfe99659a81489949f99ce3c3654, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4694548650799007713, guid: ad28cfe99659a81489949f99ce3c3654, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4694548650799007713, guid: ad28cfe99659a81489949f99ce3c3654, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4694548650799007713, guid: ad28cfe99659a81489949f99ce3c3654, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4694548650799007713, guid: ad28cfe99659a81489949f99ce3c3654, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: ad28cfe99659a81489949f99ce3c3654, type: 3}
+--- !u!4 &964722582271833130 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4694548650799007713, guid: ad28cfe99659a81489949f99ce3c3654, type: 3}
+  m_PrefabInstance: {fileID: 5495800242063684555}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &6152881389712462151
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10411,6 +10475,80 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d998a0e94ceb2474db6bb1e560b55447, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PortaAtivavel
+--- !u!1001 &6162824709577307300
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 427334295452621380}
+    m_Modifications:
+    - target: {fileID: 1994836433422894492, guid: ad28cfe99659a81489949f99ce3c3654, type: 3}
+      propertyPath: m_Name
+      value: ZonaDeMensagem
+      objectReference: {fileID: 0}
+    - target: {fileID: 4587525025252816047, guid: ad28cfe99659a81489949f99ce3c3654, type: 3}
+      propertyPath: MessageText
+      value: Pressione para Correr
+      objectReference: {fileID: 0}
+    - target: {fileID: 4587525025252816047, guid: ad28cfe99659a81489949f99ce3c3654, type: 3}
+      propertyPath: teclaEsquerdaText
+      value: SHIFT
+      objectReference: {fileID: 0}
+    - target: {fileID: 4587525025252816047, guid: ad28cfe99659a81489949f99ce3c3654, type: 3}
+      propertyPath: usarTeclaEsquerda
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4694548650799007713, guid: ad28cfe99659a81489949f99ce3c3654, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 62.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4694548650799007713, guid: ad28cfe99659a81489949f99ce3c3654, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 4.19067
+      objectReference: {fileID: 0}
+    - target: {fileID: 4694548650799007713, guid: ad28cfe99659a81489949f99ce3c3654, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4694548650799007713, guid: ad28cfe99659a81489949f99ce3c3654, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4694548650799007713, guid: ad28cfe99659a81489949f99ce3c3654, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4694548650799007713, guid: ad28cfe99659a81489949f99ce3c3654, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4694548650799007713, guid: ad28cfe99659a81489949f99ce3c3654, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4694548650799007713, guid: ad28cfe99659a81489949f99ce3c3654, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4694548650799007713, guid: ad28cfe99659a81489949f99ce3c3654, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4694548650799007713, guid: ad28cfe99659a81489949f99ce3c3654, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: ad28cfe99659a81489949f99ce3c3654, type: 3}
+--- !u!4 &1486367423256916805 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4694548650799007713, guid: ad28cfe99659a81489949f99ce3c3654, type: 3}
+  m_PrefabInstance: {fileID: 6162824709577307300}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &6342463040892725958
 PrefabInstance:
   m_ObjectHideFlags: 0

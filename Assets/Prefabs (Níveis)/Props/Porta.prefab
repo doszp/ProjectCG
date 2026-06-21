@@ -47,7 +47,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d998a0e94ceb2474db6bb1e560b55447, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PortaAtivavel
-  label: {x: 13.5, y: 1.5, z: 0}
+  label: {x: 1, y: 1.5, z: 0}
   rotFinalEuler: {x: 0, y: 0, z: 0}
   porta: {fileID: 4171321595884155070}
 --- !u!65 &870790950376498323

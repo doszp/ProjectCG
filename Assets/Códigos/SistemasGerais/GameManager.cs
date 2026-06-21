@@ -17,11 +17,11 @@ public class GameManager : MonoBehaviour
         checkpointAtual = c;        
     }
 
-    public static void SetGameManager(ref GameManager instancia)
+    public static void SetGameManager(ref GameManager instancia, Object objInstancia)
     {
         if (instancia == null)
         {
-            Debug.LogError("ERRO CRÍTICO: Esse checkpoint não tem a referência do GameManager. Tentando encontrar um para continuar...");
+            Debug.LogError($"ERRO CRÍTICO: Esse {objInstancia.GetType()} não tem a referência do GameManager. Tentando encontrar um para continuar...", objInstancia);
             instancia = FindAnyObjectByType<GameManager>();
         }
     }

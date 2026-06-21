@@ -18,7 +18,7 @@ public class VidaPersonagem : MonoBehaviour, ITomoDano
 
     private void Awake()
     {
-        GameManager.SetGameManager(ref gameManager);
+        GameManager.SetGameManager(ref gameManager, this);
     }
 
     void Start()

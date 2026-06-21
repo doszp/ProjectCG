@@ -4,7 +4,7 @@ public class ZonaContextual : MonoBehaviour
 {
     [SerializeField] MensagemContextual contextual;
     [SerializeField] Transform TextPosition;
-    [SerializeField] string MessageText = "Texto Contextual";
+    [SerializeField] [TextArea] string MessageText = "Texto Contextual";
     [SerializeField] bool AtivaçãoÚnica = true;
 
     [SerializeField] float FadeInSpeed = 1.2f;
@@ -21,13 +21,13 @@ public class ZonaContextual : MonoBehaviour
     {
         if (contextual == null)
         {
-            Debug.LogError("ERRO CRÍTICO: Zona Contextual não tem referência ao Contextual, tentando encontrar pra prosseguir");
+            Debug.LogError("ERRO CRÍTICO: Zona Contextual não tem referência ao Contextual, tentando encontrar pra prosseguir", this);
             contextual = FindAnyObjectByType<MensagemContextual>();
         }
 
         if (TextPosition == null)
         {
-            Debug.LogError("ERRO: Não encontrado transform de offset de posição; Usando posição da zona contextual");
+            Debug.LogError("ERRO: Não encontrado transform de offset de posição; Usando posição da zona contextual", this);
             TextPosition = transform;
         }
     }
