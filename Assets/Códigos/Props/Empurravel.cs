@@ -15,6 +15,8 @@ public class Empurravel : MonoBehaviour
 
     private void Update()
     {
+        rb.WakeUp();
+
         if (rb.linearVelocity.y < 0)
         {
             rb.constraints = RigidbodyConstraints.FreezePositionX | RigidbodyConstraints.FreezeRotation;
