@@ -89,33 +89,38 @@ public class VidaPersonagem : MonoBehaviour, ITomoDano
         //animação de morte ("Morrer")
         if (anim != null)
         {
-            anim.SetTrigger("Morrer");
+            anim.SetBool("Morrendo", estaMorto);
         }
 
         Debug.Log("O personagem morreu! Esperando a animação de queda por 2 segundos...");
 
+        // Desativa o controller temporariamente para permitir o teletransporte de posição
+        if (controller != null)
+            controller.enabled = false;
+
         //2 segundos travado no lugar enquanto a animação do Mixamo faz ele cair no chão
-        yield return new WaitForSeconds(2f);
+        yield return new WaitForSeconds(3f);
 
    
         if (gameManager.CheckpointAtual != null)
         {
-            // Desativa o controller temporariamente para permitir o teletransporte de posição
-            if (controller != null) 
-                controller.enabled = false;
+            // Reseta para a animação de pé parado
+            if (anim != null)
+            {
+                estaMorto = false;
+                anim.SetBool("Morrendo", estaMorto);
+                anim.Play("Idle", 0, 0f);
+            }
+
+            
 
             transform.position = gameManager.CheckpointAtual.SpawnPointPos;
             cameraJogador.AplicarPosiçãoCamera();
 
-            // Reseta para a animação de pé parado
-            if (anim != null)
-            {
-                anim.Play("Idle", 0, 0f);
-            }
-
             // Reativa o controller para voltar a andar no checkpoint
             if (controller != null) 
                 controller.enabled = true;
+
         }
         else
         {
@@ -130,7 +135,7 @@ public class VidaPersonagem : MonoBehaviour, ITomoDano
             barraVidaUI.AtualizarBarraVida(vidaAtual, vidaMaxima);
         }
 
-        estaMorto = false;
+
     }
     
 }
