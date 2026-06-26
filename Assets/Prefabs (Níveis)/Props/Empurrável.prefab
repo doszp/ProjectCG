@@ -123,6 +123,7 @@ GameObject:
   - component: {fileID: 6322456905553675084}
   - component: {fileID: 6021287428080726956}
   - component: {fileID: 4128612402232330013}
+  - component: {fileID: 1515178516320767878}
   m_Layer: 6
   m_Name: "Empurr\xE1vel"
   m_TagString: Caixa
@@ -159,7 +160,7 @@ BoxCollider:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 256
   m_LayerOverridePriority: 0
   m_IsTrigger: 1
   m_ProvidesContacts: 0
@@ -186,7 +187,7 @@ Rigidbody:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 256
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
   m_UseGravity: 1
@@ -194,3 +195,16 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 112
   m_CollisionDetection: 2
+--- !u!114 &1515178516320767878
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5691083671705072453}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a046c04a81ddea4e97d1fcf37fd0a30, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Empurravel
+  rb: {fileID: 4128612402232330013}

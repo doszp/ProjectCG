@@ -65,8 +65,9 @@ public class DesapareceComLuz : MonoBehaviour
         propertyBlock.SetFloat("_ProgressoAnim", 1);
         renderer.SetPropertyBlock(propertyBlock);
 
+        TransformAlvo.GetComponent<Collider>().enabled = false;
+        Physics.SyncTransforms();
         TransformAlvo.gameObject.SetActive(false);
-
     }
 
 }

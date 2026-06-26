@@ -500,12 +500,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MonstroMov
   player: {fileID: 0}
   velocidade: 4
-  ataque: 15
+  ataque: 35
   vida: 100
   efeitoMortePrefab: {fileID: 5218869810493205121, guid: dce4acf1a13c9da4681704e57243f0b7, type: 3}
   distanciaAtq: 2
   distanciaRadar: 15
-  tempoEntreAtq: 2
+  velocidadeGiro: 15
+  tempoEntreAtq: 1.65
 --- !u!114 &3073363100857829576
 MonoBehaviour:
   m_ObjectHideFlags: 0

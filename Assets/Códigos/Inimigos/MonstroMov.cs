@@ -15,15 +15,20 @@ public class MonstroMov : MonoBehaviour, ITomoDano
 
     [SerializeField] float distanciaAtq = 1.5f;
     [SerializeField] float distanciaRadar = 15f;
+    [SerializeField] float velocidadeGiro = 15f;
 
     [SerializeField] float tempoEntreAtq = 1f;
 
     private float proximoAtq = 0f;
+    float anguloAlvo = 90f;
 
     private bool morto = false;
     private bool atacando = false; //botei pra ele parar de atacar correndo
+    bool flip = false;
 
     private Animator anim;
+
+    Vector3 fixedZ = Vector3.zero;
 
     void Start()
     {
@@ -60,6 +65,7 @@ public class MonstroMov : MonoBehaviour, ITomoDano
             return;
         }
 
+        FliparInimigo();
         // player dentro do radar mas longe do ataque
         if (distancia > distanciaAtq)
         {
@@ -70,14 +76,6 @@ public class MonstroMov : MonoBehaviour, ITomoDano
                 transform.position.y,
                 player.position.z
             );
-
-            Vector3 direcao = destino - transform.position;
-
-            if (direcao != Vector3.zero)
-            {
-                transform.rotation =
-                    Quaternion.LookRotation(direcao);
-            }
 
             transform.position = Vector3.MoveTowards(
                 transform.position,
@@ -95,9 +93,31 @@ public class MonstroMov : MonoBehaviour, ITomoDano
 
             atacar();
         }
+        fixedZ.x = transform.position.x;
+        fixedZ.y = transform.position.y;
+        transform.position = fixedZ;
 
-     
+    }
 
+    private void FliparInimigo()
+    {
+        Quaternion rotacaoAlvo = Quaternion.Euler(0f, anguloAlvo, 0f);
+        bool dirInimigo = transform.position.x < player.position.x;
+        
+        if (!dirInimigo && !flip)
+        {
+            //transformModel.Rotate(Vector3.up * 180);
+            anguloAlvo = 270f;
+            flip = true;
+        }
+        else if (dirInimigo && flip)
+        {
+            //transformModel.Rotate(Vector3.up * 180);
+            anguloAlvo = 90f;
+            flip = false;
+        }
+
+        transform.rotation = Quaternion.Slerp(transform.rotation, rotacaoAlvo, Time.deltaTime * velocidadeGiro);
     }
 
 

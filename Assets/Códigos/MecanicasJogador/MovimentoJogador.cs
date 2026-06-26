@@ -44,7 +44,7 @@ public class MovimentoJogador : MonoBehaviour
     bool flip = false;
     bool noChao = false;
     bool jaPulou = false;
-    bool empurrando = false;
+    bool empurrando = false; // Se o jogador está tentando empurrar algo
 
     public bool podeAtacar = true;
     public bool podeAcenderFogueiras = true;
@@ -53,8 +53,12 @@ public class MovimentoJogador : MonoBehaviour
 
     [SerializeField] string tagEmpurravel;
     [SerializeField] float forçaEmpurrão = 2f;
+    [SerializeField] float tempoParaEmpurrar = 0.35f; // O Tempo em segundos para que o jogador realmente comece a empurrar 
+    private float empurraoTimer = 0; // Um timer para ditar o processo de empurrar algo
     Rigidbody EmpurrandoAtualmente; // Variável para armazenar o Rigidbody do objeto que o jogador está empurrando atualmente; Se null o jogador não está empurrando nada.
     Vector3 DirEmpurrão; // Em qual direção que o jogador está empurrando o objeto empurrável
+    public bool RealmenteEmpurrando => empurraoTimer >= tempoParaEmpurrar && empurrando; // Diz se o jogador realmente está empurrando algo
+
 
     void Awake()
     {
@@ -92,6 +96,11 @@ public class MovimentoJogador : MonoBehaviour
         // Usado para verificar se o jogador está ou não no Chao, usando um BoxCast para detectar colisões com o chão.
         Vector3 caixaPe = new(controller.bounds.extents.x, 0.001f, controller.bounds.extents.z);
         noChao = Physics.BoxCast(controller.bounds.center, caixaPe, Vector3.down, out RaycastHit hitInfo, Quaternion.identity, controller.bounds.extents.y + 0.1f, chaoLayer);
+
+        if (noChao && hitInfo.collider == null)
+        {
+            noChao = false;
+        }
 
         // Impede que o ground check considere triggers como chão válido
         if (noChao && hitInfo.collider.isTrigger)
@@ -205,6 +214,11 @@ public class MovimentoJogador : MonoBehaviour
         if (EmpurrandoAtualmente == null)
             return;
 
+        empurraoTimer = Mathf.Clamp(empurraoTimer + Time.deltaTime, 0, tempoParaEmpurrar);
+
+        if (empurraoTimer < tempoParaEmpurrar)
+            return;
+
         // Começou empurrando para uma direção, agora está movendo para a outra. Parar de empurrar
         if (DirEmpurrão != VelocidadeAtualPlanar.normalized)
         {
@@ -223,6 +237,7 @@ public class MovimentoJogador : MonoBehaviour
         EmpurrandoAtualmente = null;
         DirEmpurrão = Vector3.zero;
         empurrando = false;
+        empurraoTimer = 0;
     }
 
     
@@ -262,12 +277,15 @@ public class MovimentoJogador : MonoBehaviour
         anim.SetBool("NoChao", noChao);
         anim.SetFloat("VelH", Mathf.Abs(dirMovimento.x));
         anim.SetBool("Fogo", podeAcenderFogueiras);
-        anim.SetBool("Empurrar", empurrando);
+        anim.SetBool("Empurrar", RealmenteEmpurrando);
     }
 
     private void AtaqueJogador()
     {
         if (podeAtacar == false)
+            return;
+
+        if (RealmenteEmpurrando == true)
             return;
 
         if (proximoAtaqueDisponivel <= tempoEntreAtaques)
