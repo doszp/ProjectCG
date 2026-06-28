@@ -14,6 +14,8 @@ public class Fogueira : MonoBehaviour, IInteragivel, IFonteDeLuz
     [SerializeField] private Color CorInicial;
     [SerializeField] private Color CorFinal;
 
+    [SerializeField] private float velocidadeBlinkLuz;
+
     [SerializeField] private Vector3 interagivelLabelOffset;
     public Vector3 InteragivelLabelOffset => interagivelLabelOffset;       
 
@@ -31,11 +33,13 @@ public class Fogueira : MonoBehaviour, IInteragivel, IFonteDeLuz
     private float timer_animAcender = 0;
     private float velocidadeAnimAcender = 0;
     private float intensidadeLuz = 0;
+    private float blinkSeed; 
 
     private void Awake()
     {
         colliderIluminação.enabled = false;
         luzFogueira.SetActive(false);
+        blinkSeed = Random.Range(0, 100);
     }
 
     private void Update()
@@ -55,8 +59,8 @@ public class Fogueira : MonoBehaviour, IInteragivel, IFonteDeLuz
         }
 
         colliderIluminação.radius = raioAtualIluminação;
-        luzFogueiraLight.color = corAtual;
-        luzFogueiraLight.intensity = intensidadeLuz;
+        luzFogueiraLight.color = corAtual;        
+        luzFogueiraLight.intensity = intensidadeLuz * 0.9f + Mathf.Sin(blinkSeed + Time.realtimeSinceStartup * velocidadeBlinkLuz) * intensidadeLuz * 0.1f;
     }
 
 
