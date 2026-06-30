@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class MovimentoCamera : MonoBehaviour
@@ -13,6 +14,12 @@ public class MovimentoCamera : MonoBehaviour
     
     Vector3 posCameraAtual = Vector3.zero;
     public bool seguindo = true;
+
+    private Vector3 animCamEuler = Vector3.zero;
+    private Coroutine animAtual;
+
+    [SerializeField] float tempoAnimaçãoAtaque;
+    [SerializeField] float forçaAnimaçãoAtaque;
 
     void Start()
     {
@@ -40,6 +47,51 @@ public class MovimentoCamera : MonoBehaviour
         }
 
         cameraTransform.position = posCameraAtual + offsetCamera;
+        cameraTransform.localEulerAngles = animCamEuler;
+    }
+
+    public void SetAnimaçãoAtaque()
+    {
+        if (animAtual !=  null)
+        {
+            StopCoroutine(animAtual);
+        }
+
+        animAtual = StartCoroutine(SimpleShake(tempoAnimaçãoAtaque, forçaAnimaçãoAtaque));
+    }
+
+
+    public IEnumerator SimpleShake(float duraçãoAtaque, float forçaAtaque)
+    {
+        float timer = 0;
+        Vector3 initial = Vector3.zero;
+        Vector3 final = new Vector3(1, 1, 0) * forçaAtaque;
+        Vector3 atual;
+
+        while (timer < duraçãoAtaque / 2)
+        {
+            timer += Time.deltaTime;
+
+            atual = Vector3.Slerp(initial, final, timer / duraçãoAtaque / 2);
+            animCamEuler = atual;
+
+            yield return null;
+        }
+
+        animCamEuler = final;
+
+        while (timer < duraçãoAtaque)
+        {
+            timer += Time.deltaTime;
+
+            atual = Vector3.Slerp(final, initial, timer / (duraçãoAtaque + duraçãoAtaque / 2));
+            animCamEuler = atual;
+
+            yield return null;
+        }
+
+        animCamEuler = Vector3.zero;
+        animAtual = null;
     }
 
     [ContextMenu("Aplicar Posição da Câmera")]
@@ -55,4 +107,5 @@ public class MovimentoCamera : MonoBehaviour
         offsetCamera = cameraTransform.transform.position - jogador.transform.position;
         posCameraAtual = jogador.transform.position;
     }
+
 }

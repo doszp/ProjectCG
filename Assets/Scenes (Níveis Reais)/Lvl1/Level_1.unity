@@ -35478,6 +35478,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.y
       value: -0.969
       objectReference: {fileID: 0}
+    - target: {fileID: 339218908376152420, guid: 1aff46105e900ba4e90d798bd9c9c0e7, type: 3}
+      propertyPath: camJogador
+      value: 
+      objectReference: {fileID: 615748501}
     - target: {fileID: 490912220994056936, guid: 1aff46105e900ba4e90d798bd9c9c0e7, type: 3}
       propertyPath: m_Name
       value: Tocha

@@ -155,3 +155,6 @@ MonoBehaviour:
   cameraTransform: {fileID: 7572476823758000915}
   distanciaMaxCamera: 3.5
   offsetCamera: {x: -0.1400001, y: 0.06999993, z: -5.98}
+  seguindo: 1
+  "tempoAnima\xE7\xE3oAtaque": 0.35
+  "for\xE7aAnima\xE7\xE3oAtaque": 3

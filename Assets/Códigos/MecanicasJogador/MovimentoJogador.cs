@@ -6,6 +6,7 @@ public class MovimentoJogador : MonoBehaviour
     [SerializeField] CharacterController controller;
     [SerializeField] Transform transformModel;
     [SerializeField] private Animator anim;
+    [SerializeField] MovimentoCamera camJogador;
 
     InputAction inputMover;
     InputAction inputPular;
@@ -301,6 +302,7 @@ public class MovimentoJogador : MonoBehaviour
             {
                 anim.SetTrigger("Atacar");
                 proximoAtaqueDisponivel = 0;
+                camJogador.SetAnimaçãoAtaque();
             }
         }
     }
