@@ -257,6 +257,11 @@ MonoBehaviour:
   transfomLuz: {fileID: 5802542812142276700}
   rbLuz: {fileID: 366908935917729398}
   "posPadr\xE3o": {fileID: 5000084242063809862}
+  SnappingDaLuz: 1
+  "rota\xE7\xE3oParticulas": 1
+  transformParticulas: {fileID: 7324998664609512118}
+  LuzTocha: {fileID: 5313582918650747428}
+  intensidadeMaxLuz: 30
 --- !u!1 &6464658133640083328
 GameObject:
   m_ObjectHideFlags: 0
@@ -1081,5 +1086,10 @@ PrefabInstance:
 --- !u!4 &6915226522400483904 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 92260601855934525, guid: bf6d21254f760474bad8171a648837b5, type: 3}
+  m_PrefabInstance: {fileID: 6822979159793953405}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &7324998664609512118 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4258021629514993867, guid: bf6d21254f760474bad8171a648837b5, type: 3}
   m_PrefabInstance: {fileID: 6822979159793953405}
   m_PrefabAsset: {fileID: 0}
