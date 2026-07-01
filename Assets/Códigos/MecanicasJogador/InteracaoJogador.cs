@@ -64,7 +64,7 @@ public class InteracaoJogador : MonoBehaviour
     {
         other.transform.TryGetComponent<IInteragivel>(out IInteragivel interagivel);        
 
-        if (interagivel != null && interagivel.Interagivel(this) == true)
+        if (interagivel != null && interagivel.Interagivel(this) == true && other is not SphereCollider)
         {           
             AreaDeInteraçãoAtual = other;
             InteragivelAtual = interagivel;
@@ -76,7 +76,7 @@ public class InteracaoJogador : MonoBehaviour
     {
         other.transform.TryGetComponent<IInteragivel>(out IInteragivel interagivel);
 
-        if (interagivel != null && interagivel == InteragivelAtual)
+        if (interagivel != null && interagivel == InteragivelAtual && other is not SphereCollider)
         {
             AreaDeInteraçãoAtual = null;
             InteragivelAtual = null;
