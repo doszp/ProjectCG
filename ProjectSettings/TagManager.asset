@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Caixa
   - Travar
+  - Inimigo
   layers:
   - Default
   - TransparentFX

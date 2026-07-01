@@ -4,7 +4,7 @@ public class BarraVidaInimigo : MonoBehaviour
 
 {
 
-    public MonstroMov scriptMonstro;
+    public VidaInimiga vida;
 
     public Image imagemPreenchimento;
 
@@ -18,13 +18,13 @@ public class BarraVidaInimigo : MonoBehaviour
 
     {
 
-        if (scriptMonstro != null && imagemPreenchimento != null)
+        if (vida != null && imagemPreenchimento != null)
 
         {
 
             // Agora lemos o 'Get' seguro que ela criou!
 
-            float vidaAtual = scriptMonstro.VidaAtual;
+            float vidaAtual = vida.vidaAtual;
 
 
 

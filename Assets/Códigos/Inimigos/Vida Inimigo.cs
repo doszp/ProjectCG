@@ -1,45 +1,79 @@
 using UnityEngine;
-using UnityEngine.Events; // Permite criar eventos visuais no Inspector
 
 public class VidaInimiga : MonoBehaviour, ITomoDano
 {
-    [SerializeField] private float vidaMaxima = 100;
-    private float vidaAtual;
+    [Header("Atributos de Vida")]
+    public float vidaMaxima = 100f;
+    public float vidaAtual;
 
-    [Header("Eventos")]
-    public UnityEvent aoTomarDano;
-    public UnityEvent aoMorrer;
+    [Header("Componentes")]
+    public Animator animator; // Arraste o Animator do personagem para cá
+    public CharacterController cc; // Arraste o collider
 
     private void Start()
     {
         vidaAtual = vidaMaxima;
+
+        // Tenta pegar o Animator automaticamente se você esquecer de arrastar no Inspector
+        if (animator == null)
+            animator = GetComponent<Animator>();
+        if (cc == null)
+            cc = GetComponent<CharacterController>();
     }
 
+    // --- FUNÇÃO 1: DANO COM COLISÃO/ANIMAÇÃO ---
     public float AplicarImpacto(float quantiaDeDano)
     {
         vidaAtual -= quantiaDeDano;
+        Debug.Log($"{gameObject.name} sofreu impacto de {quantiaDeDano}. Vida restante: {vidaAtual}");
 
-        // Dispara tudo que você ligar no Inspector neste evento
-        aoTomarDano?.Invoke();
+        // Se tiver um Animator, dispara o gatilho da animação de Hit
+        if (animator != null)
+        {
+            animator.SetTrigger("Dano");
+        }
 
+        VerificarMorte();
+
+        return vidaAtual; // Retorna a vida restante
+    }
+
+    // --- FUNÇÃO 2: DANO PASSIVO/SEM REAÇÃO ---
+    public float AplicarDano(float quantiaDeDano)
+    {
+        vidaAtual -= quantiaDeDano;
+        Debug.Log($"{gameObject.name} sofreu dano de veneno/fogo de {quantiaDeDano}. Vida restante: {vidaAtual}");
+
+        // Note que aqui NÃO chamamos a animação
+
+        VerificarMorte();
+
+        return vidaAtual;
+    }
+
+    // --- LÓGICA INTERNA ---
+    private void VerificarMorte()
+    {
         if (vidaAtual <= 0)
         {
             Morrer();
         }
-        return 0;
-    }
-
-    public float AplicarDano(float quantiaDeDano)
-    {
-        return 0;
     }
 
     private void Morrer()
     {
-        // Dispara tudo que você ligar no Inspector neste evento
-        aoMorrer?.Invoke();
+        Debug.Log($"{gameObject.name} morreu!");
 
-        // Destrói o objeto genérico por padrão
-        Destroy(gameObject);
+        // Dispara a animação de morte
+        if (animator != null)
+        {
+            animator.SetTrigger("Morrer");
+        }
+
+        // Como removemos os UnityEvents, você programa o que acontece na morte aqui:
+        cc.enabled = false; // Desativa a colisão
+
+        // Opcional: Destrói o corpo após 3 segundos
+        // Destroy(gameObject, 3f); 
     }
 }

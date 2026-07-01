@@ -155,7 +155,7 @@ PrefabInstance:
     - target: {fileID: -2123749048246552576, guid: e7ee424eb44db2f41b152bd6c2a13987, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: d67589855f3094d44adc6cde524c07b5, type: 2}
+      objectReference: {fileID: 2100000, guid: c1b2d25f4a1293444acff0b81bc8904a, type: 2}
     - target: {fileID: -1061404363082966608, guid: e7ee424eb44db2f41b152bd6c2a13987, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -240,7 +240,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5292651397345373413, guid: c7b262cdbeddc2540b2e54b69bee015b, type: 3}
       propertyPath: m_Name
-      value: Inimigo Esquelo Escudo 1
+      value: Inimigo Esquelo Escudo
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
