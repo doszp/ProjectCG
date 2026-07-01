@@ -40,9 +40,13 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 153221466232948701}
-  m_Layer: 0
+  - component: {fileID: 5319632740285175639}
+  - component: {fileID: 2973883079093912403}
+  - component: {fileID: 2665464085511265361}
+  - component: {fileID: 3018600985409510766}
+  m_Layer: 9
   m_Name: Lobo Chefe
-  m_TagString: Untagged
+  m_TagString: Inimigo
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -63,6 +67,100 @@ Transform:
   - {fileID: 879654866550593447}
   m_Father: {fileID: 3827217063104965536}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!143 &5319632740285175639
+CharacterController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4361953293514224825}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Height: 1
+  m_Radius: 1
+  m_SlopeLimit: 45
+  m_StepOffset: 0.3
+  m_SkinWidth: 0.08
+  m_MinMoveDistance: 0.001
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!65 &2973883079093912403
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4361953293514224825}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.1076927, y: 1.473156, z: 5.5276484}
+  m_Center: {x: -0.034044266, y: 0.23657799, z: -0.61716366}
+--- !u!114 &2665464085511265361
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4361953293514224825}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 053a6386920c34d438c81a336813f030, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MovimentacaoInimigo
+  cc: {fileID: 5319632740285175639}
+  animator: {fileID: 6646133759045245835}
+  vidaPlayer: {fileID: 0}
+  velocidadePatrulha: 1.5
+  velocidadePerseguicao: 3.5
+  gravidade: 10
+  velocidadeY: 0
+  viradoParaDireita: 1
+  velocidadeGiro: 15
+  chaoLayer:
+    serializedVersion: 2
+    m_Bits: 1
+  pontoA: {fileID: 0}
+  pontoB: {fileID: 0}
+  alvoPatrulhaAtual: {fileID: 0}
+  tempoPatrulha: 1
+  raioDeAtaque: 4
+  quantidadeDeAtaques: 2
+  tempoEntreAtaques: 1.5
+  jogador: {fileID: 0}
+--- !u!114 &3018600985409510766
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4361953293514224825}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b6504063117855640858e3d289b6e050, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VidaInimiga
+  vidaMaxima: 150
+  vidaAtual: 0
+  animator: {fileID: 6646133759045245835}
+  cc: {fileID: 5319632740285175639}
 --- !u!1 &6791141213953086300
 GameObject:
   m_ObjectHideFlags: 0
@@ -111,7 +209,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &3827217063104965536
 Transform:
   m_ObjectHideFlags: 0
@@ -163,9 +261,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ddb43d67e852a4743b6c26180afa5b77, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SalaInimigo
-  inimigo: {fileID: 0}
-  pontoA: {fileID: 5164566955868122383}
-  pontoB: {fileID: 8606629982888377002}
+  inimigo: {fileID: 2665464085511265361}
 --- !u!1001 &6504985136540060343
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -174,33 +270,53 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 153221466232948701}
     m_Modifications:
+    - target: {fileID: 467695913737195836, guid: d03209a0bb22783479cef8141cf49a23, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 3d4b902b3ebe7914ea94dd59ad3b224a, type: 2}
+    - target: {fileID: 740771504232801476, guid: d03209a0bb22783479cef8141cf49a23, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 1486478543172918016, guid: d03209a0bb22783479cef8141cf49a23, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1486478543172918016, guid: d03209a0bb22783479cef8141cf49a23, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1486478543172918016, guid: d03209a0bb22783479cef8141cf49a23, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6229446905158147344, guid: d03209a0bb22783479cef8141cf49a23, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -2.0931997
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6229446905158147344, guid: d03209a0bb22783479cef8141cf49a23, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 5.3257103
+      value: -1
       objectReference: {fileID: 0}
     - target: {fileID: 6229446905158147344, guid: d03209a0bb22783479cef8141cf49a23, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -1.87787
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6229446905158147344, guid: d03209a0bb22783479cef8141cf49a23, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.3838659
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6229446905158147344, guid: d03209a0bb22783479cef8141cf49a23, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6229446905158147344, guid: d03209a0bb22783479cef8141cf49a23, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.9233889
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6229446905158147344, guid: d03209a0bb22783479cef8141cf49a23, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6229446905158147344, guid: d03209a0bb22783479cef8141cf49a23, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -208,15 +324,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6229446905158147344, guid: d03209a0bb22783479cef8141cf49a23, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 134.853
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6229446905158147344, guid: d03209a0bb22783479cef8141cf49a23, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6374933041826646677, guid: d03209a0bb22783479cef8141cf49a23, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 6717295144370685866, guid: d03209a0bb22783479cef8141cf49a23, type: 3}
       propertyPath: m_Name
       value: Wolfboss
+      objectReference: {fileID: 0}
+    - target: {fileID: 6717295144370685866, guid: d03209a0bb22783479cef8141cf49a23, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -226,5 +350,10 @@ PrefabInstance:
 --- !u!4 &879654866550593447 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6229446905158147344, guid: d03209a0bb22783479cef8141cf49a23, type: 3}
+  m_PrefabInstance: {fileID: 6504985136540060343}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &6646133759045245835 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 467695913737195836, guid: d03209a0bb22783479cef8141cf49a23, type: 3}
   m_PrefabInstance: {fileID: 6504985136540060343}
   m_PrefabAsset: {fileID: 0}
