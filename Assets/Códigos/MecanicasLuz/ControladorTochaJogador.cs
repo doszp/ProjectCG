@@ -5,9 +5,10 @@ public class ControladorTochaJogador : MonoBehaviour
     [SerializeField] private bool tochaAtiva = true;
     public bool TochaAtiva => tochaAtiva;
 
-    [SerializeField] private bool DesativarTochaAleatoriamente = false;
+    [SerializeField] public bool DesativarTochaAleatoriamente = false;
     [SerializeField] private float tempoMinimoDesativarTocha = 2f;
     [SerializeField] private float tempoMaximoDesativarTocha = 4.5f;
+    [SerializeField] private bool usarIluminacaoSecundaria = false;
 
     [SerializeField] private GameObject IluminaçãoJogador;
     [SerializeField] private GameObject IluminçãoJogadorFogoVFX;
@@ -15,6 +16,9 @@ public class ControladorTochaJogador : MonoBehaviour
 
     private float timer = 0;
     private float proxDesativação;
+
+    private bool jogadorDentroDaLuz = false;
+
 
     private void Awake()
     {
@@ -33,6 +37,18 @@ public class ControladorTochaJogador : MonoBehaviour
 
     private void Update()
     {        
+        if (!tochaAtiva)
+        {
+            if (jogadorDentroDaLuz)
+            {
+                IluminaçãoSecundária.SetActive(false);
+            }
+            else if (usarIluminacaoSecundaria)
+            {
+                IluminaçãoSecundária.SetActive(true);
+            }
+        }
+
         if (DesativarTochaAleatoriamente)
         {
             timer += Time.deltaTime;
@@ -64,6 +80,30 @@ public class ControladorTochaJogador : MonoBehaviour
         IluminçãoJogadorFogoVFX.SetActive(false);
 
         IluminaçãoSecundária.SetActive(true);
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.TryGetComponent(out IFonteDeLuz fonteLuz))
+        {
+            jogadorDentroDaLuz = true;
+        }
+    }
+
+    private void OnTriggerStay(Collider other)
+    {
+        if (other.TryGetComponent(out IFonteDeLuz fonteLuz))
+        {
+            jogadorDentroDaLuz = true;
+        }
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (other.TryGetComponent(out IFonteDeLuz fonteLuz))
+        {
+            jogadorDentroDaLuz = false;
+        }
     }
 
 }
