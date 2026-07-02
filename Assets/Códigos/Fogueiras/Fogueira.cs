@@ -17,7 +17,9 @@ public class Fogueira : MonoBehaviour, IInteragivel, IFonteDeLuz
     [SerializeField] private float velocidadeBlinkLuz;
 
     [SerializeField] private Vector3 interagivelLabelOffset;
-    public Vector3 InteragivelLabelOffset => interagivelLabelOffset;       
+    public Vector3 InteragivelLabelOffset => interagivelLabelOffset;
+
+    [SerializeField] private bool PodeReacenderTochas = false;
 
     Transform IInteragivel.TransformInteragivel => this.transform;
 
@@ -67,7 +69,16 @@ public class Fogueira : MonoBehaviour, IInteragivel, IFonteDeLuz
     public void Interagir(InteracaoJogador acionador)
     {
         if (acesa)
+        {
+
+            if (PodeReacenderTochas && acionador.ControladorJogador.gameObject.GetComponent<ControladorTochaJogador>())
+            {
+                acionador.ControladorJogador.gameObject.GetComponent<ControladorTochaJogador>().AtivarTochaJogador(); // Reacende a tocha do jogador
+                acionador.FimDeInteração();
+            }
+
             return;
+        }            
 
         AtivarFogueira(); // Ativa a fogueira, ligando a luz e o colisor de iluminação
         checkpointRelacionado.SetAsCheckpoint(); // Define essa fogueira como o checkpoint atual do jogador
@@ -75,7 +86,19 @@ public class Fogueira : MonoBehaviour, IInteragivel, IFonteDeLuz
         acionador.FimDeInteração();
     }
 
-    public bool Interagivel(InteracaoJogador acionador) => !acesa && acionador.ControladorJogador.podeAcenderFogueiras;
+    public bool Interagivel(InteracaoJogador acionador)
+    {
+        if (!acesa && acionador.ControladorJogador.podeAcenderFogueiras && !PodeReacenderTochas)
+            return true;
+
+        if (!acesa && acionador.ControladorJogador.podeAcenderFogueiras && PodeReacenderTochas && acionador.ControladorJogador.gameObject.GetComponent<ControladorTochaJogador>().TochaAtiva)
+            return true;
+
+        if (acesa && PodeReacenderTochas)
+            return true;
+
+        return false;
+    }
 
 
     private void AtivarFogueira()
@@ -87,6 +110,16 @@ public class Fogueira : MonoBehaviour, IInteragivel, IFonteDeLuz
         corAtual = CorInicial;
         raioAtualIluminação = 0;
         intensidadeLuz = 0;
+    }
+
+    public void AtivarCompletamente()
+    {
+        AtivarFogueira();
+
+        corAtual = CorFinal;
+        raioAtualIluminação = RaioIluminacao;
+        intensidadeLuz = IntensidadeIluminacaoFinal;
+        timer_animAcender = TempoParaAcender + 1;
     }
 
 }
