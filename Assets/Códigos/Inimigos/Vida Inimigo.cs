@@ -67,13 +67,37 @@ public class VidaInimiga : MonoBehaviour, ITomoDano
         // Dispara a animação de morte
         if (animator != null)
         {
-            animator.SetTrigger("Morrer");
+            animator.SetBool("Morrer", true);
         }
 
-        // Como removemos os UnityEvents, você programa o que acontece na morte aqui:
         cc.enabled = false; // Desativa a colisão
 
-        // Opcional: Destrói o corpo após 3 segundos
-        // Destroy(gameObject, 3f); 
+        BoxCollider collider = GetComponent<BoxCollider>();
+
+        if( collider != null ) 
+            collider.enabled = false;
+    }
+
+    public void Reviver()
+    {
+        if(vidaAtual > 0)
+        {
+            Debug.Log("Inimigo vivo");
+            return;
+        }
+
+        vidaAtual = vidaMaxima;
+
+        if (animator != null)
+        {
+            animator.SetBool("Morrer", false);
+        }
+
+        cc.enabled = true;
+
+        BoxCollider collider = GetComponent<BoxCollider>();
+
+        if (collider != null)
+            collider.enabled = true;
     }
 }

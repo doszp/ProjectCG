@@ -101,8 +101,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SalaInimigo
   inimigo: {fileID: 2727659659677771738}
-  pontoA: {fileID: 3213265573232429457}
-  pontoB: {fileID: 794683222607451806}
 --- !u!1 &3491108049511515397
 GameObject:
   m_ObjectHideFlags: 0
@@ -278,6 +276,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: c1b2d25f4a1293444acff0b81bc8904a, type: 2}
+    - target: {fileID: 7174502482385662389, guid: c7b262cdbeddc2540b2e54b69bee015b, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7446696639442257659, guid: c7b262cdbeddc2540b2e54b69bee015b, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 

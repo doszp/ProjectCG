@@ -343,8 +343,9 @@ MonoBehaviour:
   pontoA: {fileID: 0}
   pontoB: {fileID: 0}
   alvoPatrulhaAtual: {fileID: 0}
+  tempoPatrulha: 2
   raioDeAtaque: 1.5
-  quantidadeDeAtaques: 1
+  quantidadeDeAtaques: 2
   tempoEntreAtaques: 1
   jogador: {fileID: 0}
 --- !u!114 &7853799016930816076

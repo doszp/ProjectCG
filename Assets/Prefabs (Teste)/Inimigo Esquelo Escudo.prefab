@@ -238,10 +238,22 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3941701776209676605, guid: c7b262cdbeddc2540b2e54b69bee015b, type: 3}
+      propertyPath: tempoPatrulha
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3941701776209676605, guid: c7b262cdbeddc2540b2e54b69bee015b, type: 3}
+      propertyPath: quantidadeDeAtaques
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 5292651397345373413, guid: c7b262cdbeddc2540b2e54b69bee015b, type: 3}
       propertyPath: m_Name
       value: Inimigo Esquelo Escudo
       objectReference: {fileID: 0}
+    - target: {fileID: 7560014065249140861, guid: c7b262cdbeddc2540b2e54b69bee015b, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 78f267d54652dfe4aba177dcaa03b8ab, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:

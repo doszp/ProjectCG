@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class EspadaDano : MonoBehaviour
+public class CausarDano : MonoBehaviour
 {
     [SerializeField] public float dano = 50f;
 

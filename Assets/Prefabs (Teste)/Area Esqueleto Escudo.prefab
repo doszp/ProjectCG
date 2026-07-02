@@ -101,8 +101,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SalaInimigo
   inimigo: {fileID: 6417604702459338714}
-  pontoA: {fileID: 1966757065027590944}
-  pontoB: {fileID: 6813841678165843085}
 --- !u!1 &8810523187287439982
 GameObject:
   m_ObjectHideFlags: 0
@@ -182,6 +180,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2355270838422197034, guid: ef07eeb70f117fb40abae1072876a13a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 2355270838422197034, guid: ef07eeb70f117fb40abae1072876a13a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.7071068
+      objectReference: {fileID: 0}
     - target: {fileID: 5227391498212658023, guid: ef07eeb70f117fb40abae1072876a13a, type: 3}
       propertyPath: m_CullTransparentMesh
       value: 1
@@ -201,6 +207,10 @@ PrefabInstance:
     - target: {fileID: 6352602722622900609, guid: ef07eeb70f117fb40abae1072876a13a, type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9053907039366534440, guid: ef07eeb70f117fb40abae1072876a13a, type: 3}
+      propertyPath: vidaMaxima
+      value: 150
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

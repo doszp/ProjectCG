@@ -33,19 +33,6 @@ public class VidaPersonagem : MonoBehaviour, ITomoDano
         }
     }
 
-    private void OnControllerColliderHit(ControllerColliderHit hit)
-    {
-        if (estaMorto) 
-            return;
-
-        CausarDano obstaculo = hit.gameObject.GetComponent<CausarDano>();
-
-        if (obstaculo != null)
-        {
-            ReceberDano(obstaculo.quantidadeDano);
-        }
-    }
-
     public float AplicarImpacto(float quantiaDeDano)
     {
         ReceberDano(quantiaDeDano);

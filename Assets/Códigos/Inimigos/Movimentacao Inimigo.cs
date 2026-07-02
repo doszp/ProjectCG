@@ -37,6 +37,7 @@ public class MovimentacaoInimigo : MonoBehaviour
     private bool noChao = false;
     private float tempoImovel = 0f;
     private float anguloAlvo = 90f;
+    private VidaInimiga vida;
 
     void Start()
     {
@@ -50,6 +51,8 @@ public class MovimentacaoInimigo : MonoBehaviour
             pontoB = transform.parent.Find("Ponto B");
         if (pontoA != null && pontoB != null)
             alvoPatrulhaAtual = pontoA;
+        if (vida == null)
+            vida = GetComponent<VidaInimiga>();
     }
 
     void Update()
@@ -63,6 +66,8 @@ public class MovimentacaoInimigo : MonoBehaviour
         if (matou)
         {
             PerderAlvo();
+            if (vida != null)
+                vida.vidaAtual = vida.vidaMaxima;
         }
 
         // 1. A TRAVA: Se está atacando, não faz mais nada!
