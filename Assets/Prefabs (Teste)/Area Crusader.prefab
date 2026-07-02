@@ -193,7 +193,7 @@ GameObject:
   - component: {fileID: 4866081640985740609}
   - component: {fileID: 6447574610825811752}
   - component: {fileID: 6392953096675404259}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Area Crusader
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -251,7 +251,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ddb43d67e852a4743b6c26180afa5b77, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SalaInimigo
-  inimigo: {fileID: 0}
+  inimigo: {fileID: 3154164642265300623}
 --- !u!1 &5851863633954037918
 GameObject:
   m_ObjectHideFlags: 0
@@ -569,7 +569,19 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1237813711458602, guid: 9e066cea98814aa448c70270a3c60251, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7733677705509368057}
+    - targetCorrespondingSourceObject: {fileID: 1237813711458602, guid: 9e066cea98814aa448c70270a3c60251, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3945143129166770582}
+    - targetCorrespondingSourceObject: {fileID: 1473173172025810, guid: 9e066cea98814aa448c70270a3c60251, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7313095448674916478}
+    - targetCorrespondingSourceObject: {fileID: 1473173172025810, guid: 9e066cea98814aa448c70270a3c60251, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2561310306566167937}
   m_SourcePrefab: {fileID: 100100000, guid: 9e066cea98814aa448c70270a3c60251, type: 3}
 --- !u!95 &6388452721714213653 stripped
 Animator:
@@ -581,3 +593,81 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4394185532969230, guid: 9e066cea98814aa448c70270a3c60251, type: 3}
   m_PrefabInstance: {fileID: 6483814244186512159}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &6484648431112856269 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1473173172025810, guid: 9e066cea98814aa448c70270a3c60251, type: 3}
+  m_PrefabInstance: {fileID: 6483814244186512159}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &7313095448674916478
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6484648431112856269}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c7800fcbd74e914b93d5abf795e57ae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CausarDano
+  dano: 50
+--- !u!65 &2561310306566167937
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6484648431112856269}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 512
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 0
+  serializedVersion: 3
+  m_Size: {x: 0.32719567, y: 0.46102425, z: 0.27859274}
+  m_Center: {x: 0.010217253, y: -0.07400785, z: 0.011598988}
+--- !u!1 &6484980582996183605 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1237813711458602, guid: 9e066cea98814aa448c70270a3c60251, type: 3}
+  m_PrefabInstance: {fileID: 6483814244186512159}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &7733677705509368057
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6484980582996183605}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 512
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 0
+  serializedVersion: 3
+  m_Size: {x: 0.59278053, y: 0.85003936, z: 0.33785856}
+  m_Center: {x: -0.006442163, y: -0.036239747, z: -0.04086513}
+--- !u!114 &3945143129166770582
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6484980582996183605}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c7800fcbd74e914b93d5abf795e57ae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CausarDano
+  dano: 30
