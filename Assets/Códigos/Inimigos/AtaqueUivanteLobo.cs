@@ -10,5 +10,13 @@ public class AtaqueUivanteLobo : StateMachineBehaviour
         {
             reviver.ReviverAleatorio();
         }
+
+        InimigoControleDeTocha control = animator.GetComponentInParent<InimigoControleDeTocha>();
+
+        if (control != null)
+        {
+            control.DesligaTocha();
+        }
+
     }
 }
