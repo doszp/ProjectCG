@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class AtaqueUivanteLobo : StateMachineBehaviour
 {
-    override public void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
+    override public void OnStateExit(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
         // Procura o script de combate na raiz do personagem e destrava-o
         ReviverInimigo reviver = animator.GetComponentInParent<ReviverInimigo>();

@@ -2028,6 +2028,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   listaDeInimigos:
   - {fileID: 1519420962}
+--- !u!114 &321616549
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 321616538}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e69d0213c2573e24bab82b7ad2122a56, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InimigoControleDeTocha
+  control: {fileID: 3357463753946661827}
 --- !u!1 &355686170
 GameObject:
   m_ObjectHideFlags: 0
@@ -8362,6 +8375,9 @@ PrefabInstance:
       addedObject: {fileID: 321616544}
     - targetCorrespondingSourceObject: {fileID: 4361953293514224825, guid: 8cc0c0c40cde8cd4784432c01edc7505, type: 3}
       insertIndex: -1
+      addedObject: {fileID: 321616549}
+    - targetCorrespondingSourceObject: {fileID: 4361953293514224825, guid: 8cc0c0c40cde8cd4784432c01edc7505, type: 3}
+      insertIndex: -1
       addedObject: {fileID: 321616545}
   m_SourcePrefab: {fileID: 100100000, guid: 8cc0c0c40cde8cd4784432c01edc7505, type: 3}
 --- !u!1 &1136422171
@@ -13875,6 +13891,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 408367618549927262, guid: 080ec41fc4400b147ac9aade3e4439cc, type: 3}
+      propertyPath: PodeReacenderTochas
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4524139536287618031, guid: 080ec41fc4400b147ac9aade3e4439cc, type: 3}
       propertyPath: m_LocalPosition.x
       value: 22.45
