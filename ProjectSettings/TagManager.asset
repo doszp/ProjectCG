@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Caixa
   - Travar
+  - Inimigo
   layers:
   - Default
   - TransparentFX
@@ -16,7 +17,7 @@ TagManager:
   - Not Ground
   - Jogador
   - LuzJogador
-  - 
+  - Inimigo
   - 
   - 
   - 

@@ -10,6 +10,7 @@ public class MonstroMov : MonoBehaviour, ITomoDano
     [SerializeField] float ataque = 20f;
     [SerializeField] float vida = 100f;
     [SerializeField] GameObject efeitoMortePrefab; //o efeito de morte do monstro q vc queria ;)
+    [SerializeField] Animator anim;
 
     public float VidaAtual => vida; //coloquei essa linha pra acessar com o BarraDeVidaInimigo ;)
 
@@ -17,22 +18,24 @@ public class MonstroMov : MonoBehaviour, ITomoDano
     [SerializeField] float distanciaRadar = 15f;
     [SerializeField] float velocidadeGiro = 15f;
 
-    [SerializeField] float tempoEntreAtq = 1f;
+    [SerializeField] float tempoEntreAtaques =  2.5f;
 
-    private float proximoAtq = 0f;
+    private float proximoAtaqueDisponivel = 0f;
     float anguloAlvo = 90f;
 
     private bool morto = false;
     private bool atacando = false; //botei pra ele parar de atacar correndo
     bool flip = false;
 
-    private Animator anim;
 
     Vector3 fixedZ = Vector3.zero;
 
     void Start()
     {
-        anim = GetComponent<Animator>();
+        if (anim == null)
+        {
+            anim = GetComponentInChildren<Animator>();
+        }
     }
 
     void Update()
@@ -66,6 +69,12 @@ public class MonstroMov : MonoBehaviour, ITomoDano
         }
 
         FliparInimigo();
+        if (proximoAtaqueDisponivel <= tempoEntreAtaques)
+        {
+            proximoAtaqueDisponivel += Time.deltaTime;
+            atacando = true;
+        }
+        else atacando = false;
         // player dentro do radar mas longe do ataque
         if (distancia > distanciaAtq)
         {
@@ -137,38 +146,14 @@ public class MonstroMov : MonoBehaviour, ITomoDano
     private void atacar()
     {
 
-        //Debug.Log("atacar chamado | morto = " + morto);
-
-        if (morto) return;
-        if (atacando) return;
-        
-        if (Time.time < proximoAtq) return;
-
-        VidaPersonagem vidaPlayer =
-            player.GetComponent<VidaPersonagem>();
-
-        if (vidaPlayer != null)
+        //adicionei a condição para verificar se o ataque pode ser realizado
+        if (proximoAtaqueDisponivel >= tempoEntreAtaques)
         {
             atacando = true;
-
-            anim.SetBool("Corre", false);
-            anim.ResetTrigger("Morrer");
             anim.SetTrigger("Atacar");
-
-            vidaPlayer.ReceberDano(ataque);
-
-            proximoAtq = Time.time + tempoEntreAtq;
-
-            Invoke(nameof(terminarAtq), 2.3f); //espera 2.3 segundos pra terminar o ataque (tempo da animação)
-
             Debug.Log("Ataquei");
+            proximoAtaqueDisponivel = 0;
         }
-    }
-
-    private void terminarAtq()
-    {
-        if (morto) return;
-        atacando = false;
     }
 
     public void receberDano(float ataquePlayer)
